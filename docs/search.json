@@ -39,7 +39,7 @@
     "href": "interests.html#crocheting",
     "title": "Some things I love <3",
     "section": "Crocheting",
-    "text": "Crocheting"
+    "text": "Crocheting\n~ work in progress ~"
   },
   {
     "objectID": "interests.html#playing-ultimate-frisbee",
@@ -88,6 +88,34 @@
     "href": "interests.html#photography",
     "title": "Some things I love <3",
     "section": "Photography",
-    "text": "Photography"
+    "text": "Photography\n~ work in progress ~ Kelly’s portfolio"
+  },
+  {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "All my favourite resources",
+    "section": "",
+    "text": "This is test."
+  },
+  {
+    "objectID": "posts.html",
+    "href": "posts.html",
+    "title": "My Blog",
+    "section": "",
+    "text": "Test Blog\n\n\n\nQuarto\n\nR\n\nMEDS\n\n\n\nA short description that appears on the listing page\n\n\n\nKelly Loo\n\n\nNov 4, 2026\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "posts/2026-11-04-test-blog/index.html",
+    "href": "posts/2026-11-04-test-blog/index.html",
+    "title": "Test Blog",
+    "section": "",
+    "text": "Here is where your blog post content begins…"
+  },
+  {
+    "objectID": "posts/2026-11-04-test-blog/index.html#footnotes",
+    "href": "posts/2026-11-04-test-blog/index.html#footnotes",
+    "title": "Test Blog",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nhere is the associated footnote text.↩︎\nhere is my inline footnote↩︎"
   }
 ]

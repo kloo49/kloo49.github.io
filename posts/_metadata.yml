@@ -1,0 +1,11 @@
+# prevent rerunning every time you render the website, only rerender when source changes
+freeze: auto 
+# banner style title blocks
+title-black-banner: true 
+
+# author info applies to all posts
+author:
+  - name: Kelly Loo
+    url: https://kloo49.github.io/
+    affiliation: Master of Environmental Data Science Program @ The Bren School
+    affiliation-url: https://ucsb-meds.github.io/

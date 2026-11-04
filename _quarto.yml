@@ -9,12 +9,13 @@ website:
       - href: index.qmd
         text: Home
       - about.qmd
-      - blog.qmd
+      - posts.qmd
       - href: interests.qmd
         text: Interests
   page-footer:
     background: light
     left: Copyright 2026, Kelly Loo
+    right: This website is built with {{< fa brands github title='Github octocat logo' >}}.
 
 format:
   html:

@@ -1,0 +1,9 @@
+---
+title: "My Blog"
+subtitle: "Check out all the things I've done in my courses!"
+listing:
+    contents: posts # must match folder name for your blog posts
+    type: grid
+    sort: "date desc"
+    categories: true # enables category filtering
+---

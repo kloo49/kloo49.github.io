@@ -1,0 +1,30 @@
+---
+title: "Test Blog"
+description: "A short description that appears on the listing page"
+date: 2026-11-04
+categories: [Quarto, R, MEDS]
+bibliography: references.bib
+citation:
+  url: https://kloo49.github.io/posts/2026-11-04-test-blog/
+draft: false
+---
+
+Here is where your blog post content begins...
+
+### Method 1 to add footnote
+
+I am going to insert a footnote here[^1].
+
+[^1]: here is the associated footnote text.
+
+### Method 2 - inline
+
+I am going to insert a inline footnote here[^2]
+
+[^2]: here is my inline footnote
+
+```{r}
+1+1
+```
+
+This explored in previous work [@csik2021].
