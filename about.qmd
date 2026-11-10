@@ -36,7 +36,7 @@ The UC San Diego Guardian is a student-led newspaper that are written by student
 ## Education
 #### **M.S. in Environmental Data Science - University of California, Santa Barbara**
 
-I am currently at the Bren School of Environmental Science and Management. I hope to develop skills in data visualization, remote sensing and mapping, and machine learning.
+I am currently at the [Bren School of Environmental Science and Management](https://bren.ucsb.edu/people/kelly-loo). I hope to develop skills in data visualization, remote sensing and mapping, and machine learning.
 
 #### **B.S. in Geoscience (Honors) - University of California, San Diego**
 *Honors thesis: Determining Indiana Loess Geographic Source Origin with Nd-Sr isotopic composition*
