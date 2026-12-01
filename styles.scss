@@ -2,27 +2,27 @@
 @import url('https://fonts.googleapis.com/css2?family=Quantico:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 
 // Colors
-$lemonade: #FBD271;
-$sea-blue: #0F4E77;
-$matcha: #89A377;
-$honey-drizzle: #E7BD88;
-$coffee-grounds: #372516;
-$cream: #e3c29b;
+$sage-green: #98a086;
+$dusty-rose: #a76d5e;
+$golden-tan: #c4a071;
+$warm-beige: #dfccb1;
+$terracotta-brown: #846044;
+$white: #ffffff;
 
 // Base document colors
-$navbar-bg: $lemonade; // navbar
-$navbar-fg: $sea-blue; // navbar foreground elements
-$navbar-hl: $matcha; // highlight color when hovering over navbar links
-$body-bg: $honey-drizzle; // page background 
-$body-color: $coffee-grounds; // page text 
-$footer-bg: $cream; // footer 
-$link-color: $sea-blue; // hyperlinks 
+$navbar-bg: $sage-green; // navbar
+$navbar-fg: $warm-beige; // navbar foreground elements
+$navbar-hl: $terracotta-brown; // highlight color when hovering over navbar links
+$body-bg: $white; // page background 
+$body-color: $terracotta-brown; // page text 
+$footer-bg: $sage-green; // footer 
+$link-color: $golden-tan; // hyperlinks 
 
 // Inline code
-$code-bg: $cream; // inline code background color
-$code-color: $matcha; // inline code text color
+$code-bg: $warm-beige; // inline code background color
+$code-color: $sage-green; // inline code text color
 
 /*-- scss:rules --*/
 h4 {
-    color: $sea-blue;
+    color: $dusty-rose;
 }
