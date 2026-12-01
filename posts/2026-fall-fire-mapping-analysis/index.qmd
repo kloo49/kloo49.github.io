@@ -1,0 +1,226 @@
+---
+title: "Prioritizing potential aquaculture"
+description: "A spatial analysis of suitable habitats for oysters and squids"
+date: 2026-12-02
+categories: [Python, MEDS, Geospatial]
+# bibliography: references.bib
+citation:
+  url: https://kloo49.github.io/posts/2026-fall-fire-mapping-analysis/
+execute:
+  freeze: true
+jupyter:
+  kernelspec:
+    name: "eds220-env"
+    language: "python"
+    display_name: "eds220-env"
+code-fold: true
+draft: false
+---
+
+# About
+### Purpose:
+We are interested in using Landsat8 bands data to create a false color imagery in order to see fire scars for the Eaton and Palisades fires in Los Angeles in 2025. These were the two most devasting fires for the season. We create a false color map to show the scars.
+
+### Highlights:
+- Exploration of data with `geopandas` and `xarray`
+- Cleaning geospatial data
+- Subsetting `rioxarray` data
+- Plotting geospatial data with layers
+
+### About the data:
+- CAL FIRE Fire perimeter data [Metadata](https://calfire-forestry.maps.arcgis.com/home/item.html?id=a31aa1efe1d6466f8530b501c30ab00a#overview)
+    - I obtained fire perimeter data from CAL FIRE. It includes the name, geometry, year, and other information about the fire.
+    - This is a shape file.
+- Landsat8
+    - Landsat8 data has 5 bands (red, green, blue, SWIR, and NIR). The dataset I'm using for this analysis is already clipped to the Los Angeles area encompassing the Eaton and Palisades fire.
+
+### References:
+U.S. Geological Survey. (2025). *Landsat 8*. Microsoft. [Accessed Nov 18, 2026]\
+Wallin, Kimberly. (2026). *Fire Perimeters*. California Department of Forestry and Fire Protection. [Accessed Nov 18, 2026]
+
+# Loading data
+
+```{python}
+# Import packages
+import os              
+import numpy as np
+import pandas as pd
+import xarray as xr
+import geopandas as gpd
+import matplotlib.pyplot as plt
+```
+
+```{python}
+# Import fire perimeter
+perimeter = gpd.read_file(os.path.join('data','fire25_1.gdb'))
+
+# Read in netCDF file
+landsat = xr.open_dataset(os.path.join('data','landsat8-2025-02-23-palisades-eaton.nc'))
+```
+
+# Fire perimeter data exploration 
+
+```{python}
+# Preliminary visualization
+perimeter.plot()
+```
+
+```{python}
+# Check CRS
+perimeter.crs
+```
+
+```{python}
+# Check first 5 rows
+perimeter.head()
+```
+
+```{python}
+# Check datatypes
+perimeter.dtypes
+```
+
+The data is inclusive for California only. The CRS is EPSG:3310, and is geographic. I will be projecting the fire perimeter data to match the Landsat data.
+
+```{python}
+# Clean the data
+perimeter.columns = perimeter.columns.str.lower()
+perimeter.rename(columns={'year_':'year'}, inplace=True)
+perimeter.columns
+```
+
+```{python}
+# Subset for Eaton and Palisades in 2025
+eaton_perimeter = perimeter[(perimeter['fire_name'] == 'EATON') & (perimeter['year'] == 2025)]
+palisades_perimeter = perimeter[(perimeter['fire_name'] == 'PALISADES') & (perimeter['year'] == 2025)]
+```
+
+```{python}
+# Join two geopandas dataframe into one
+fire_perimeter = pd.concat([eaton_perimeter, palisades_perimeter])
+fire_perimeter
+```
+
+# Landsat data exploration
+
+```{python}
+landsat
+```
+
+```{python}
+landsat.dtypes
+```
+
+There are 6 variables: `red`, `green`, `blue`, `nir08`, `swir22`, and `spatial_ref`. The first 5 are bands in Landsat8. `spatial_ref` is the spatial data with CRS information.\
+The 2 dimensions are `x` and `y`.\
+The coordinates of `x` and `y` are for location, and `time` is a datetime.
+
+# Restoring geospatial information
+
+```{python}
+# Use rio.crs to print CRS
+# doesn't return anything, must not be a geospatial object
+landsat.rio.crs
+```
+
+```{python}
+# Access CRS via spatial_ref variable
+landsat['spatial_ref'].crs_wkt
+```
+
+```{python}
+# Recover geospatial information with rio.write_crs()
+landsat = landsat.rio.write_crs(landsat['spatial_ref'].crs_wkt)
+```
+
+```{python}
+# Check CRS again
+landsat.rio.crs
+```
+
+# True Color Image
+
+```{python}
+# Select red, green, and blue, convert to xarray.DataArray, then image show
+landsat[['red','green','blue']].to_dataarray(dim='band').plot.imshow(
+    x='x',
+    y='y',
+    rgb='band',
+    robust = True
+)
+```
+
+```{python}
+# Find bands with no values
+np.isnan(landsat).sum()
+```
+
+```{python}
+# fill nan values with zero
+landsat.fillna(np.nan)
+```
+
+```{python}
+# Image show again
+landsat[['red','green','blue']].to_dataarray(dim='band').plot.imshow(
+    x='x',
+    y='y',
+    rgb='band',
+    robust = True
+)
+```
+
+Explanation comparing outputs for parts (a) and (e):
+
+While there is no visible differences between the images in parts (a) and (e), from our analysis we know that the blue band has 109 missing values, and the green band has one missing value. This would mean that these pixels will not have the true RGB colors. However, the resolution is high, so it is hard to tell on the map.
+
+# False color image
+
+```{python}
+landsat[['swir22','nir08','red']].to_dataarray(dim='band').plot.imshow(
+    x='x',y='y',rgb='band',robust=True
+)
+```
+
+# Map
+
+```{python}
+# Reproject CRS
+fire_perimeter = fire_perimeter.to_crs(landsat.rio.crs)
+
+assert landsat.rio.crs == fire_perimeter.crs, "CRS do not match"
+```
+
+```{python}
+fig, ax = plt.subplots()
+
+# plot false color imagery first
+landsat[['swir22','nir08','red']].to_dataarray(dim='band').plot.imshow(ax=ax,
+    x='x',y='y',rgb='band',robust=True
+)
+
+# plot fire perimeters
+fire_perimeter.plot(ax=ax,
+                    color='none',
+                    edgecolor='red')
+
+# Label each fire
+for x, y, name in zip(fire_perimeter.geometry.bounds.maxx, fire_perimeter.geometry.bounds.maxy, fire_perimeter.fire_name):
+    # ax.annotate(name, xy=(x-10000,y), xytext=(6, 6), textcoords='offset points', facecolor='red')
+    ax.text(x-10000, y+1750, name, bbox={'facecolor':'red','alpha':0.75,'pad':3}, fontsize=8)
+
+ax.set_title('False Color Imagery of Los Angeles Fires (2025)')
+
+# Remove axis and labels
+ax.axis('off')
+ax.set_xlabel('')
+ax.set_ylabel('')
+
+# Data source credits
+ax.annotate('Data: CAL FIRE and Landsat8',xy=(1,0), xycoords='axes fraction', ha='right',va='top',fontsize=8,color='gray')
+
+plt.show()
+```
+
+The red lines represents the borders of the respective fires. Through this false color imagery, we can see the difference between the burn areas, which appear more reddish in color, compared to non-burn areas, which appear more green in color. The brightness of the red is due to the high reflectance of shortwave infrared off of the soil, therefore false color imagery makes it easier to identify these areas. The fire perimeter for the Palisades fire is smaller than the red burn scar, and the Eaton fire perimeter is larger than the burn scar.
+

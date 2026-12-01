@@ -5,18 +5,26 @@ date: 2026-12-04
 categories: [R, MEDS, Geospatial]
 # bibliography: references.bib
 citation:
-  url: https://kloo49.github.io/posts/2026-fall-eds223/
+  url: https://kloo49.github.io/posts/2026-fall-aquaculture/
 execute:
   freeze: true
-# code-fold: true
+code-fold: true
 draft: false
 ---
 
+## Background
+This assignment explores the suitable area for marine aquaculture along the West Coast of the United States, particularly for oysters (assigned choice) and squids (personal choice). The deliverables include a map of suitable habitat areas and the area broken down by region (Washington, Oregon, Northern California, Central California, and Southern California) for oysters and squids.
 
-## Read in data
+## Data
+- Aquaculture suitable growing conditions: [SeaLifeBase]()
+- Sea surface temperature: [NOAA 5km Daily Global Satellite Sea Surface Temperature Anomaly v3.1]()
+- Bathymetry: [General Bathymetric Chart of the Oceans]()
+- Exclusive Economic Zones: [Marineregions.org]()
+
 
 ```{r load-library}
 #| output: False
+#| echo: False
 library(sf)          # vector handling
 library(terra)       # raster handling
 library(tidyverse)
@@ -24,8 +32,9 @@ library(tmap)        # map making
 library(kableExtra) # table formatting
 ```
 
-```{r}
+```{r load-data}
 #| output: False
+#| echo: False
 sst2008 <- rast('data/average_annual_sst_2008.tif')
 sst2009 <- rast('data/average_annual_sst_2009.tif')
 sst2010 <- rast('data/average_annual_sst_2010.tif')
@@ -35,34 +44,33 @@ depth <- rast('data/depth.tif')
 regions <- st_read('data/wc_regions_clean.shp')
 ```
 
+## Data Cleaning and Processing
+
+The sea surface temperature (SST) data spans from 2008 to 2012. Since the information collected over the years are the same spatially, we are able to stack the SST rasters.
 ```{r}
 # stack sst
 sst <- c(sst2008, sst2009, sst2010, sst2011, sst2012)
 ```
 
-## Process data
-
-### Find the mean SST from 2008-2012 (e.g. create single raster of average SST)
+After stacking the raster, we are interested in the mean SST over the years. We are then able to take the average of the SST rasters we just stacked.
 
 ```{r}
 #| warning: False
 mean_sst_k <- app(sst, fun = 'mean')
-summary(mean_sst_k)
 ```
 
-### Convert average SST from Kelvin to Celsius (hint: subtract by 273.15)
+However, the SST were recorded in Kelvins, so we have to convert these to Celcius.
 
 ```{r}
 #| warning: False
 mean_sst <- mean_sst_k - 273
-summary(mean_sst)
 ```
-### Crop depth raster to match the extent of the SST raster
-- note: the resolutions of the SST and depth data do not match
+
+Another factor of suitable aquaculture habitat is the depth. To be able to account for both SST and depth, the depth spatial data must match the mean SST raster, as well as the CRS.
 
 ```{r}
-depth_crop <- crop(depth, ext(mean_sst))
-depth_crop <- project(depth_crop, mean_sst)
+depth_crop <- crop(depth, ext(mean_sst)) |> 
+  project(mean_sst)
 ```
 
 ### Resample the depth data to match the resolution of the SST data using the bilinear method approach
@@ -71,8 +79,7 @@ depth_crop <- project(depth_crop, mean_sst)
 depth_crop_resamp <- resample(depth_crop, mean_sst, method = 'bilinear')
 ```
 
-### Check that the depth and SST match in resolution, extent, and coordinate reference system
-- hint: can the rasters be stacked?
+Before analysis, it is always good practise to check that the extent, resolution, and CRS matches across data. In this case, we did a good job at doing so.
 
 ```{r}
 # confirm extent matches
@@ -146,12 +153,14 @@ map_habitat <- function(mintemp, maxtemp, mindepth, maxdepth,name){
 }
 ```
 
+### Oyster habitat
 ```{r}
 #| warning: False
 # Make map of oysters
 map_habitat(11,30,-70,0,"Oysters")
 ```
 
+### Squid habitat
 ```{r}
 #| warning: False
 # Make map of the common squid
@@ -164,6 +173,9 @@ Looking at the maps, oysters have a small sliver of habitable areas. Oysters hav
 
 For squids, the area for suitable habitats are larger, with Oregon and Washington having the top two largest area. Southern California has the smallest area for suitable habitats for squids.
 
-## Comments for resubmission
-1. When determining the most suitable EEZ, I had to add `mask=TRUE` to give cells that are `NA` in the data will also be `NA` in the output.
-2. I added a basemap and modified the map to show the suitable habitat area by EEZ. My color scale is categorical.
+## GitHub
+The repository containing all the code for this analysis can be found [here](https://github.com/kloo49/kloo49.github.io/tree/main/posts/potential-aquaculture).
+
+## Acknowledgements
+Instructor: Annie Adams\
+Teaching Assistant: Mary Salami
