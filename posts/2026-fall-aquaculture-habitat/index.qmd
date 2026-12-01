@@ -1,7 +1,7 @@
 ---
 title: "Prioritizing potential aquaculture"
 description: "A spatial analysis of suitable habitats for oysters and squids"
-date: 2026-12-04
+date: 2026-12-02
 categories: [R, MEDS, Geospatial]
 # bibliography: references.bib
 citation:
@@ -15,7 +15,7 @@ draft: false
 ## Background
 This assignment explores the suitable area for marine aquaculture along the West Coast of the United States, particularly for oysters (assigned choice) and squids (personal choice). The deliverables include a map of suitable habitat areas and the area broken down by region (Washington, Oregon, Northern California, Central California, and Southern California) for oysters and squids.
 
-## Data
+## About the data
 - Aquaculture suitable growing conditions: [SeaLifeBase]()
 - Sea surface temperature: [NOAA 5km Daily Global Satellite Sea Surface Temperature Anomaly v3.1]()
 - Bathymetry: [General Bathymetric Chart of the Oceans]()
@@ -46,16 +46,13 @@ regions <- st_read('data/wc_regions_clean.shp')
 
 ## Data Cleaning and Processing
 
-The sea surface temperature (SST) data spans from 2008 to 2012. Since the information collected over the years are the same spatially, we are able to stack the SST rasters.
-```{r}
-# stack sst
-sst <- c(sst2008, sst2009, sst2010, sst2011, sst2012)
-```
-
-After stacking the raster, we are interested in the mean SST over the years. We are then able to take the average of the SST rasters we just stacked.
+The sea surface temperature (SST) data spans from 2008 to 2012. Since the information collected over the years are the same spatially, we are able to stack the SST rasters. After stacking the raster, we are interested in the mean SST over the years. We are then able to take the average of the SST rasters we just stacked.
 
 ```{r}
 #| warning: False
+#| results: hold
+# stack sst
+sst <- c(sst2008, sst2009, sst2010, sst2011, sst2012)
 mean_sst_k <- app(sst, fun = 'mean')
 ```
 
@@ -66,25 +63,22 @@ However, the SST were recorded in Kelvins, so we have to convert these to Celciu
 mean_sst <- mean_sst_k - 273
 ```
 
-Another factor of suitable aquaculture habitat is the depth. To be able to account for both SST and depth, the depth spatial data must match the mean SST raster, as well as the CRS.
+Another factor of suitable aquaculture habitat is the depth. To be able to account for both SST and depth, the depth spatial data must match the mean SST raster, as well as the CRS. We then resampled the depth data to match the resolution of the SST data using the bilinear method approach.
 
 ```{r}
+#| results: hold
 depth_crop <- crop(depth, ext(mean_sst)) |> 
   project(mean_sst)
-```
-
-### Resample the depth data to match the resolution of the SST data using the bilinear method approach
-
-```{r}
 depth_crop_resamp <- resample(depth_crop, mean_sst, method = 'bilinear')
 ```
 
 Before analysis, it is always good practise to check that the extent, resolution, and CRS matches across data. In this case, we did a good job at doing so.
 
 ```{r}
+#| results: hold
 # confirm extent matches
-cat("Extent matches:", ext(depth_crop_resamp) == ext(mean_sst))
-cat("Resolution matches:", res(depth_crop_resamp) == res(mean_sst))
+cat("Extent matches:", ext(depth_crop_resamp) == ext(mean_sst),'\n')
+cat("Resolution matches:", res(depth_crop_resamp) == res(mean_sst),'\n')
 cat("CRS matches:", same.crs(depth_crop_resamp, mean_sst))
 ```
 
@@ -94,6 +88,8 @@ cat("CRS matches:", same.crs(depth_crop_resamp, mean_sst))
 # stack mean_sst and depth
 mean_sst_depth <- c(mean_sst, depth_crop_resamp)
 ```
+
+In this analysis, we have two species that we are interested in. 
 
 ```{r}
 map_habitat <- function(mintemp, maxtemp, mindepth, maxdepth,name){
