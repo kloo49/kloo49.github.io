@@ -1,0 +1,169 @@
+---
+title: "Prioritizing potential aquaculture"
+description: "A spatial analysis of suitable habitats for oysters and squids"
+date: 2026-11-04
+categories: [R, MEDS, Geospatial]
+# bibliography: references.bib
+citation:
+  url: https://kloo49.github.io/posts/2026-fall-eds223/
+execute:
+  freeze: true
+# code-fold: true
+draft: false
+---
+
+
+## Read in data
+
+```{r load-library}
+#| output: False
+library(sf)          # vector handling
+library(terra)       # raster handling
+library(tidyverse)
+library(tmap)        # map making
+library(kableExtra) # table formatting
+```
+
+```{r}
+#| output: False
+sst2008 <- rast('data/average_annual_sst_2008.tif')
+sst2009 <- rast('data/average_annual_sst_2009.tif')
+sst2010 <- rast('data/average_annual_sst_2010.tif')
+sst2011 <- rast('data/average_annual_sst_2011.tif')
+sst2012 <- rast('data/average_annual_sst_2012.tif')
+depth <- rast('data/depth.tif')
+regions <- st_read('data/wc_regions_clean.shp')
+```
+
+```{r}
+# stack sst
+sst <- c(sst2008, sst2009, sst2010, sst2011, sst2012)
+```
+
+## Process data
+
+### Find the mean SST from 2008-2012 (e.g. create single raster of average SST)
+
+```{r}
+#| warning: False
+mean_sst_k <- app(sst, fun = 'mean')
+summary(mean_sst_k)
+```
+
+### Convert average SST from Kelvin to Celsius (hint: subtract by 273.15)
+
+```{r}
+#| warning: False
+mean_sst <- mean_sst_k - 273
+summary(mean_sst)
+```
+### Crop depth raster to match the extent of the SST raster
+- note: the resolutions of the SST and depth data do not match
+
+```{r}
+depth_crop <- crop(depth, ext(mean_sst))
+depth_crop <- project(depth_crop, mean_sst)
+```
+
+### Resample the depth data to match the resolution of the SST data using the bilinear method approach
+
+```{r}
+depth_crop_resamp <- resample(depth_crop, mean_sst, method = 'bilinear')
+```
+
+### Check that the depth and SST match in resolution, extent, and coordinate reference system
+- hint: can the rasters be stacked?
+
+```{r}
+# confirm extent matches
+cat("Extent matches:", ext(depth_crop_resamp) == ext(mean_sst))
+cat("Resolution matches:", res(depth_crop_resamp) == res(mean_sst))
+cat("CRS matches:", same.crs(depth_crop_resamp, mean_sst))
+```
+
+## Find suitable locations
+
+```{r}
+# stack mean_sst and depth
+mean_sst_depth <- c(mean_sst, depth_crop_resamp)
+```
+
+```{r}
+map_habitat <- function(mintemp, maxtemp, mindepth, maxdepth,name){
+  # define reclassify for sst
+  rcl_sst <- matrix(c(
+    -Inf, mintemp, 0,
+    mintemp, maxtemp, 1,
+    maxtemp, Inf, 0
+  ), ncol = 3, byrow = TRUE)
+
+  # define reclassify for oyster depth
+  rcl_depth <- matrix(c(
+    -Inf, mindepth, 0,
+    mindepth, maxdepth, 1,
+    maxdepth, Inf, 0
+  ), ncol = 3, byrow = TRUE)
+
+  sst_zones <- as.factor(classify(mean_sst_depth[[1]], rcl = rcl_sst))
+  depth_zones <- as.factor(classify(mean_sst_depth[[2]], rcl = rcl_depth))
+
+  # Find suitable habitats
+  habitat_zone = as.factor(sst_zones * depth_zones)
+
+  levels(habitat_zone) <- data.frame(
+    value = 0:1,
+    label = c("Not-Suitable", "Suitable")
+  )
+
+  # Determine most suitable EEZ
+  hab_area <- cellSize(habitat_zone, unit = 'km', mask = TRUE)
+  suitable_area = habitat_zone * hab_area
+  eez_priority <- zonal(suitable_area, vect(regions), fun = 'sum', na.rm = TRUE)
+  count_by_region <- cbind(rgn = regions$rgn, 
+                           area_priority_km2 = eez_priority)
+
+  # Join count_by_region and regions to get the geometry
+  eez_suitable <- left_join(count_by_region, regions, by = 'rgn') |> 
+    select(c('rgn','rgn_key','label','geometry')) |> 
+    st_as_sf()
+
+  # Make map
+  map <- tm_basemap(server = "Esri.WorldTopoMap") +
+    tm_title(paste("Suitable Habitats for",name)) +
+    tm_graticules() +
+    tm_compass(position = c('bottom','LEFT'), size = 2) +
+    tm_shape(eez_suitable) +
+      tm_polygons(fill = 'label',
+                  fill.legend = tm_legend(title="Suitable Area (km^2)"),
+                  fill_alpha = 0.6) +
+      tm_text('rgn_key', size = 0.7) +
+      tm_layout(component.autoscale = FALSE)
+
+  # Display the outputs
+  print(map)
+  names(count_by_region) <- c('region','suitable area (km^2)')
+  print(kable(count_by_region, format = 'simple'))
+}
+```
+
+```{r}
+#| warning: False
+# Make map of oysters
+map_habitat(11,30,-70,0,"Oysters")
+```
+
+```{r}
+#| warning: False
+# Make map of the common squid
+map_habitat(10,14,-700,0,'Squids')
+```
+
+## Reflection
+
+Looking at the maps, oysters have a small sliver of habitable areas. Oysters have a predominantly suitable habitat in Washington, then Central California, with Northern California having the least area for suitable habitats.
+
+For squids, the area for suitable habitats are larger, with Oregon and Washington having the top two largest area. Southern California has the smallest area for suitable habitats for squids.
+
+## Comments for resubmission
+1. When determining the most suitable EEZ, I had to add `mask=TRUE` to give cells that are `NA` in the data will also be `NA` in the output.
+2. I added a basemap and modified the map to show the suitable habitat area by EEZ. My color scale is categorical.
