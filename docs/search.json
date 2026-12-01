@@ -102,20 +102,48 @@
     "href": "posts.html",
     "title": "My Blog",
     "section": "",
-    "text": "Test Blog\n\n\n\nQuarto\n\nR\n\nMEDS\n\n\n\nA short description that appears on the listing page\n\n\n\nKelly Loo\n\n\nNov 4, 2026\n\n\n\n\n\n\nNo matching items"
+    "text": "Prioritizing potential aquaculture\n\n\n\nR\n\nMEDS\n\nGeospatial\n\n\n\nA spatial analysis of suitable habitats for oysters and squids\n\n\n\nKelly Loo\n\n\nNov 4, 2026\n\n\n\n\n\n\nNo matching items"
   },
   {
-    "objectID": "posts/2026-11-04-test-blog/index.html",
-    "href": "posts/2026-11-04-test-blog/index.html",
-    "title": "Test Blog",
+    "objectID": "posts/2026-fall-eds223/eds223-blogpost.html",
+    "href": "posts/2026-fall-eds223/eds223-blogpost.html",
+    "title": "Prioritizing potential aquaculture",
     "section": "",
-    "text": "Here is where your blog post content begins…"
+    "text": "library(sf)          # vector handling\nlibrary(terra)       # raster handling\nlibrary(tidyverse)\nlibrary(tmap)        # map making\nlibrary(kableExtra) # table formatting\n\n\nsst2008 &lt;- rast('data/average_annual_sst_2008.tif')\nsst2009 &lt;- rast('data/average_annual_sst_2009.tif')\nsst2010 &lt;- rast('data/average_annual_sst_2010.tif')\nsst2011 &lt;- rast('data/average_annual_sst_2011.tif')\nsst2012 &lt;- rast('data/average_annual_sst_2012.tif')\ndepth &lt;- rast('data/depth.tif')\nregions &lt;- st_read('data/wc_regions_clean.shp')\n\n\n# stack sst\nsst &lt;- c(sst2008, sst2009, sst2010, sst2011, sst2012)"
   },
   {
-    "objectID": "posts/2026-11-04-test-blog/index.html#footnotes",
-    "href": "posts/2026-11-04-test-blog/index.html#footnotes",
-    "title": "Test Blog",
-    "section": "Footnotes",
-    "text": "Footnotes\n\n\nhere is the associated footnote text.↩︎\nhere is my inline footnote↩︎"
+    "objectID": "posts/2026-fall-eds223/eds223-blogpost.html#read-in-data",
+    "href": "posts/2026-fall-eds223/eds223-blogpost.html#read-in-data",
+    "title": "Prioritizing potential aquaculture",
+    "section": "",
+    "text": "library(sf)          # vector handling\nlibrary(terra)       # raster handling\nlibrary(tidyverse)\nlibrary(tmap)        # map making\nlibrary(kableExtra) # table formatting\n\n\nsst2008 &lt;- rast('data/average_annual_sst_2008.tif')\nsst2009 &lt;- rast('data/average_annual_sst_2009.tif')\nsst2010 &lt;- rast('data/average_annual_sst_2010.tif')\nsst2011 &lt;- rast('data/average_annual_sst_2011.tif')\nsst2012 &lt;- rast('data/average_annual_sst_2012.tif')\ndepth &lt;- rast('data/depth.tif')\nregions &lt;- st_read('data/wc_regions_clean.shp')\n\n\n# stack sst\nsst &lt;- c(sst2008, sst2009, sst2010, sst2011, sst2012)"
+  },
+  {
+    "objectID": "posts/2026-fall-eds223/eds223-blogpost.html#process-data",
+    "href": "posts/2026-fall-eds223/eds223-blogpost.html#process-data",
+    "title": "Prioritizing potential aquaculture",
+    "section": "Process data",
+    "text": "Process data\n\nFind the mean SST from 2008-2012 (e.g. create single raster of average SST)\n\nmean_sst_k &lt;- app(sst, fun = 'mean')\nsummary(mean_sst_k)\n\n      mean      \n Min.   :282.1  \n 1st Qu.:285.6  \n Median :287.2  \n Mean   :287.3  \n 3rd Qu.:289.2  \n Max.   :301.2  \n NAs    :42347  \n\n\n\n\nConvert average SST from Kelvin to Celsius (hint: subtract by 273.15)\n\nmean_sst &lt;- mean_sst_k - 273\nsummary(mean_sst)\n\n      mean       \n Min.   : 9.082  \n 1st Qu.:12.552  \n Median :14.241  \n Mean   :14.323  \n 3rd Qu.:16.214  \n Max.   :28.200  \n NAs    :42347   \n\n\n\n\nCrop depth raster to match the extent of the SST raster\n\nnote: the resolutions of the SST and depth data do not match\n\n\ndepth_crop &lt;- crop(depth, ext(mean_sst))\ndepth_crop &lt;- project(depth_crop, mean_sst)\n\n\n\nResample the depth data to match the resolution of the SST data using the bilinear method approach\n\ndepth_crop_resamp &lt;- resample(depth_crop, mean_sst, method = 'bilinear')\n\n\n\nCheck that the depth and SST match in resolution, extent, and coordinate reference system\n\nhint: can the rasters be stacked?\n\n\n# confirm extent matches\ncat(\"Extent matches:\", ext(depth_crop_resamp) == ext(mean_sst))\n\nExtent matches: TRUE\n\ncat(\"Resolution matches:\", res(depth_crop_resamp) == res(mean_sst))\n\nResolution matches: TRUE TRUE\n\ncat(\"CRS matches:\", same.crs(depth_crop_resamp, mean_sst))\n\nCRS matches: TRUE"
+  },
+  {
+    "objectID": "posts/2026-fall-eds223/eds223-blogpost.html#find-suitable-locations",
+    "href": "posts/2026-fall-eds223/eds223-blogpost.html#find-suitable-locations",
+    "title": "Prioritizing potential aquaculture",
+    "section": "Find suitable locations",
+    "text": "Find suitable locations\n\n# stack mean_sst and depth\nmean_sst_depth &lt;- c(mean_sst, depth_crop_resamp)\n\n\nmap_habitat &lt;- function(mintemp, maxtemp, mindepth, maxdepth,name){\n  # define reclassify for sst\n  rcl_sst &lt;- matrix(c(\n    -Inf, mintemp, 0,\n    mintemp, maxtemp, 1,\n    maxtemp, Inf, 0\n  ), ncol = 3, byrow = TRUE)\n\n  # define reclassify for oyster depth\n  rcl_depth &lt;- matrix(c(\n    -Inf, mindepth, 0,\n    mindepth, maxdepth, 1,\n    maxdepth, Inf, 0\n  ), ncol = 3, byrow = TRUE)\n\n  sst_zones &lt;- as.factor(classify(mean_sst_depth[[1]], rcl = rcl_sst))\n  depth_zones &lt;- as.factor(classify(mean_sst_depth[[2]], rcl = rcl_depth))\n\n  # Find suitable habitats\n  habitat_zone = as.factor(sst_zones * depth_zones)\n\n  levels(habitat_zone) &lt;- data.frame(\n    value = 0:1,\n    label = c(\"Not-Suitable\", \"Suitable\")\n  )\n\n  # Determine most suitable EEZ\n  hab_area &lt;- cellSize(habitat_zone, unit = 'km', mask = TRUE)\n  suitable_area = habitat_zone * hab_area\n  eez_priority &lt;- zonal(suitable_area, vect(regions), fun = 'sum', na.rm = TRUE)\n  count_by_region &lt;- cbind(rgn = regions$rgn, \n                           area_priority_km2 = eez_priority)\n\n  # Join count_by_region and regions to get the geometry\n  eez_suitable &lt;- left_join(count_by_region, regions, by = 'rgn') |&gt; \n    select(c('rgn','rgn_key','label','geometry')) |&gt; \n    st_as_sf()\n\n  # Make map\n  map &lt;- tm_basemap(server = \"Esri.WorldTopoMap\") +\n    tm_title(paste(\"Suitable Habitats for\",name)) +\n    tm_graticules() +\n    tm_compass(position = c('bottom','LEFT'), size = 2) +\n    tm_shape(eez_suitable) +\n      tm_polygons(fill = 'label',\n                  fill.legend = tm_legend(title=\"Suitable Area (km^2)\"),\n                  fill_alpha = 0.6) +\n      tm_text('rgn_key', size = 0.7) +\n      tm_layout(component.autoscale = FALSE)\n\n  # Display the outputs\n  print(map)\n  names(count_by_region) &lt;- c('region','suitable area (km^2)')\n  print(kable(count_by_region, format = 'simple'))\n}\n\n\n# Make map of oysters\nmap_habitat(11,30,-70,0,\"Oysters\")\n\n\n\n\n\n\n\n\n\n\nregion                 suitable area (km^2)\n--------------------  ---------------------\nOregon                            1349.4808\nNorthern California                452.6195\nCentral California                3724.5984\nSouthern California               3062.2031\nWashington                        3210.7111\n\n\n\n# Make map of the common squid\nmap_habitat(10,14,-700,0,'Squids')\n\n\n\n\n\n\n\n\n\n\nregion                 suitable area (km^2)\n--------------------  ---------------------\nOregon                            25342.059\nNorthern California               12234.673\nCentral California                15859.290\nSouthern California                4406.064\nWashington                        16342.111"
+  },
+  {
+    "objectID": "posts/2026-fall-eds223/eds223-blogpost.html#reflection",
+    "href": "posts/2026-fall-eds223/eds223-blogpost.html#reflection",
+    "title": "Prioritizing potential aquaculture",
+    "section": "Reflection",
+    "text": "Reflection\nLooking at the maps, oysters have a small sliver of habitable areas. Oysters have a predominantly suitable habitat in Washington, then Central California, with Northern California having the least area for suitable habitats.\nFor squids, the area for suitable habitats are larger, with Oregon and Washington having the top two largest area. Southern California has the smallest area for suitable habitats for squids."
+  },
+  {
+    "objectID": "posts/2026-fall-eds223/eds223-blogpost.html#comments-for-resubmission",
+    "href": "posts/2026-fall-eds223/eds223-blogpost.html#comments-for-resubmission",
+    "title": "Prioritizing potential aquaculture",
+    "section": "Comments for resubmission",
+    "text": "Comments for resubmission\n\nWhen determining the most suitable EEZ, I had to add mask=TRUE to give cells that are NA in the data will also be NA in the output.\nI added a basemap and modified the map to show the suitable habitat area by EEZ. My color scale is categorical."
   }
 ]
