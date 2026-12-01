@@ -1,9 +1,11 @@
 {
-  "hash": "9779ea350fe545cbf5d6f3e0d09b7144",
+  "hash": "f1d3e525e98613cdfe0d1553d234f42d",
   "result": {
     "engine": "knitr",
-    "markdown": "---\ntitle: \"Test Blog\"\ndescription: \"A short description that appears on the listing page\"\ndate: 2026-11-04\ncategories: [Quarto, R, MEDS]\nbibliography: references.bib\ncitation:\n  url: https://kloo49.github.io/posts/2026-11-04-test-blog/\ndraft: false\n---\n\nHere is where your blog post content begins...\n\n### Method 1 to add footnote\n\nI am going to insert a footnote here[^1].\n\n[^1]: here is the associated footnote text.\n\n### Method 2 - inline\n\nI am going to insert a inline footnote here[^2]\n\n[^2]: here is my inline footnote\n\n\n::: {.cell}\n\n```{.r .cell-code}\n1+1\n```\n\n::: {.cell-output .cell-output-stdout}\n\n```\n[1] 2\n```\n\n\n:::\n:::\n\n\nThis explored in previous work [@csik2021].",
-    "supporting": [],
+    "markdown": "---\ntitle: \"Test Blog\"\ndescription: \"A short description that appears on the listing page\"\ndate: 2026-11-04\ncategories: [Quarto, R, MEDS]\nbibliography: references.bib\ncitation:\n  url: https://kloo49.github.io/posts/2026-11-04-test-blog/\ndraft: true\n---\n\nHere is where your blog post content begins...\n\n### Method 1 to add footnote\n\nI am going to insert a footnote here[^1].\n\n[^1]: here is the associated footnote text.\n\n### Method 2 - inline\n\nI am going to insert a inline footnote here[^2]\n\n[^2]: here is my inline footnote\n\n\n::: {.cell}\n\n```{.r .cell-code}\n1+1\n```\n\n::: {.cell-output .cell-output-stdout}\n\n```\n[1] 2\n```\n\n\n:::\n:::\n\n\nThis explored in previous work [@csik2021].",
+    "supporting": [
+      "index_files"
+    ],
     "filters": [
       "rmarkdown/pagebreak.lua"
     ],
