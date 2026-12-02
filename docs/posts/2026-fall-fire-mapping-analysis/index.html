@@ -212,7 +212,7 @@ div.csl-indent {
   <li><a href="#true-color-image-exploration" id="toc-true-color-image-exploration" class="nav-link" data-scroll-target="#true-color-image-exploration">True Color Image Exploration</a></li>
   <li><a href="#false-color-image-analysis-1" id="toc-false-color-image-analysis-1" class="nav-link" data-scroll-target="#false-color-image-analysis-1">False Color Image Analysis</a></li>
   </ul></li>
-  <li><a href="#mapping-fire-scars" id="toc-mapping-fire-scars" class="nav-link" data-scroll-target="#mapping-fire-scars">Mapping Fire Scars</a></li>
+  <li><a href="#mapping-palisades-and-eaton-fire-scars" id="toc-mapping-palisades-and-eaton-fire-scars" class="nav-link" data-scroll-target="#mapping-palisades-and-eaton-fire-scars">Mapping Palisades and Eaton Fire Scars</a></li>
   <li><a href="#acknowledgements" id="toc-acknowledgements" class="nav-link" data-scroll-target="#acknowledgements">Acknowledgements</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References:</a></li>
   </ul>
@@ -295,7 +295,7 @@ div.csl-indent {
 <section id="about-the-data" class="level3">
 <h3 class="anchored" data-anchor-id="about-the-data">About the data</h3>
 <p>The first dataset is a Wildfire Fire Perimeters data from CAL FIRE. It is the spatial data of historical wildifres in California from 1970 to 2025. <span class="citation" data-cites="wallin2026">(<a href="#ref-wallin2026" role="doc-biblioref">Wallin 2026</a>)</span></p>
-<p>The second dataset is the Landsat Collection 2 Level-2 collected by the Landsat8 satellite from the <a href="https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2#overview">Microsoft Planetary Computer</a> data catalog. Landsat8 data has 5 bands (red, green, blue, SWIR, and NIR). The dataset I’m using for this analysis is already clipped to the Los Angeles area encompassing the Eaton and Palisades fire.</p>
+<p>The second dataset is the Landsat Collection 2 Level-2 collected by the Landsat8 satellite from the <a href="https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2#overview">Microsoft Planetary Computer</a> data catalog. Landsat8 data has 5 bands (red, green, blue, SWIR, and NIR). The dataset I’m using for this analysis is already clipped to the Los Angeles area encompassing the Eaton and Palisades fire. <span class="citation" data-cites="usgs2025">(<a href="#ref-usgs2025" role="doc-biblioref"><span>“Landsat Collection 2 Level-2”</span> 2026</a>)</span></p>
 </section>
 </section>
 <section id="data-exploration" class="level2">
@@ -303,6 +303,7 @@ div.csl-indent {
 <p>Before doing any analysis, it is important to expplore the data to know what we are working with. Since we are looking at spatial data, we should find out the CRS and have an inital map of the data at the very least.</p>
 <section id="wildfire-fire-perimeter" class="level3">
 <h3 class="anchored" data-anchor-id="wildfire-fire-perimeter">Wildfire Fire Perimeter</h3>
+<p>We start off by looking at the CRS and the first few rows of the data.</p>
 <div id="416f4221" class="cell" data-execution_count="39">
 <details class="code-fold">
 <summary>Code</summary>
@@ -440,7 +441,7 @@ View first 3 rows of the data:</code></pre>
 </section>
 <section id="landsat8" class="level3">
 <h3 class="anchored" data-anchor-id="landsat8">Landsat8</h3>
-<p>Landsat8 data is stored in a <code>xarray</code>, a raster data with coordinates and attributes. We use the <code>xarray</code> library to handle raster data.</p>
+<p>Landsat8 data is stored in a <code>xarray</code>, a raster data with coordinates and attributes. We use the <code>xarray</code> library to handle raster data. Again, we look at the CRS, but we take a glimpse at the data in a different format.</p>
 <div id="a75ef101" class="cell" data-execution_count="41">
 <details class="code-fold">
 <summary>Code</summary>
@@ -875,7 +876,7 @@ Index(['year', 'state', 'agency', 'unit_id', 'fire_name', 'inc_num', 'irwinid',
       dtype='object')</code></pre>
 </div>
 </div>
-<p>Now that the columns are easier to call upon, we are now able to isolate the two fires of interest: Palisades and Eaton. Note that historically there are multiple fires named “Palisades”, so we have to include the fire name and year when filtering for the fire perimeter. We then joined the information from both fires into a new dataframe using <code>pd.concat()</code>.</p>
+<p>Now that the columns are easier to call upon, we are able to isolate the two fires of interest: Palisades and Eaton. Note that historically there are multiple fires named “Palisades”, so we have to include the fire name and year when filtering for the fire perimeter. We then joined the information from both fires into a new dataframe using <code>pd.concat()</code>.</p>
 <div id="15b93f16" class="cell" data-execution_count="43">
 <details class="code-fold">
 <summary>Code</summary>
@@ -1848,26 +1849,29 @@ Data variables:
 </section>
 <section id="false-color-image-analysis-1" class="level3">
 <h3 class="anchored" data-anchor-id="false-color-image-analysis-1">False Color Image Analysis</h3>
-<div id="db91b573" class="cell" data-execution_count="36">
+<p>SWIR, NIR, and red bands are used for detecting fire-related vegetation moisture, or burnt areas <span class="citation" data-cites="li2024">(<a href="#ref-li2024" role="doc-biblioref">Li et al. 2024</a>)</span>. We can use these Landsat8 bands to see where the burnt areas of Palisades and Eaton were.</p>
+<div id="db91b573" class="cell" data-execution_count="57">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>landsat[[<span class="st">'swir22'</span>,<span class="st">'nir08'</span>,<span class="st">'red'</span>]].to_dataarray(dim<span class="op">=</span><span class="st">'band'</span>).plot.imshow(</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">'x'</span>,y<span class="op">=</span><span class="st">'y'</span>,rgb<span class="op">=</span><span class="st">'band'</span>,robust<span class="op">=</span><span class="va">True</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'False Color Imagery of the Los Angeles area'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-15-output-1.png" width="597" height="479" class="figure-img"></p>
+<p><img src="index_files/figure-html/cell-15-output-1.png" width="601" height="470" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
+<p>The red areas indicate the fire scars. Let’s layer the Wildfire Fire Perimeters to see how well they match up.</p>
 </section>
 </section>
-<section id="mapping-fire-scars" class="level2">
-<h2 class="anchored" data-anchor-id="mapping-fire-scars">Mapping Fire Scars</h2>
-<div id="5413c7b3" class="cell" data-execution_count="37">
+<section id="mapping-palisades-and-eaton-fire-scars" class="level2">
+<h2 class="anchored" data-anchor-id="mapping-palisades-and-eaton-fire-scars">Mapping Palisades and Eaton Fire Scars</h2>
+<div id="5413c7b3" class="cell" data-execution_count="58">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
@@ -1902,7 +1906,7 @@ Data variables:
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-16-output-1.png" width="515" height="308" class="figure-img"></p>
+<p><img src="index_files/figure-html/cell-16-output-1.png" width="515" height="309" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -1925,6 +1929,12 @@ Wallin, Kimberly. (2026). <em>Fire Perimeters</em>. California Department of For
 </section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-usgs2025" class="csl-entry" role="listitem">
+<span>“Landsat Collection 2 Level-2.”</span> 2026. U.S. Geological Survey. <a href="https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2">https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2</a>.
+</div>
+<div id="ref-li2024" class="csl-entry" role="listitem">
+Li, Peng, Wenyu Li, Dong Shi, and Arun Jyoti Nath. 2024. <span>“Normalized Difference Red-NIR-SWIR: A New Sentinel-2 Three-Band Spectral Index for Mapping Freshly-Opened Swiddens in the Tropics.”</span> <em>Ecological Informatics</em> 82: 102775. https://doi.org/<a href="https://doi.org/10.1016/j.ecoinf.2024.102775">https://doi.org/10.1016/j.ecoinf.2024.102775</a>.
+</div>
 <div id="ref-lloyd2026" class="csl-entry" role="listitem">
 Lloyd, Jonathan. 2026. <span>“Then-and-Now Images Show the Palisades and Altadena 1 Year After Wildfires.”</span> January 6. <a href="https://www.nbclosangeles.com/news/california-wildfires/eaton-palisades-fires-rebuilding-images-then-now-la-widlfires/3827252/">https://www.nbclosangeles.com/news/california-wildfires/eaton-palisades-fires-rebuilding-images-then-now-la-widlfires/3827252/</a>.
 </div>
