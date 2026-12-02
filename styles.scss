@@ -8,6 +8,7 @@ $golden-tan: #c4a071;
 $warm-beige: #dfccb1;
 $terracotta-brown: #846044;
 $white: #ffffff;
+$grey: #eee6e6;
 
 // Base document colors
 $navbar-bg: $sage-green; // navbar
@@ -19,8 +20,8 @@ $footer-bg: $sage-green; // footer
 $link-color: $golden-tan; // hyperlinks 
 
 // Inline code
-$code-bg: $warm-beige; // inline code background color
-$code-color: $sage-green; // inline code text color
+$code-bg: $grey; // inline code background color
+$code-color: $dusty-rose; // inline code text color
 
 /*-- scss:rules --*/
 h4 {
