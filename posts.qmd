@@ -1,6 +1,6 @@
 ---
-title: "My Blog"
-subtitle: "Check out all the things I've done in my courses!"
+title: "MEDS"
+subtitle: "Check out all the things I've done during my time at Bren!"
 listing:
     contents: posts # must match folder name for your blog posts
     type: grid
