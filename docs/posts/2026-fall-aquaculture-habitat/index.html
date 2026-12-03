@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-5dca58b3d04ad202970b8e04581f3c84.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-3023d2722363148313c42b30c28cd39b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -144,7 +144,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../posts.html"> 
-<span class="menu-text">My Blog</span></a>
+<span class="menu-text">MEDS</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../interests.html"> 
@@ -166,7 +166,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#background" id="toc-background" class="nav-link active" data-scroll-target="#background">Background</a></li>
+  <li><a href="#about" id="toc-about" class="nav-link active" data-scroll-target="#about">About</a>
+  <ul class="collapse">
+  <li><a href="#purpose" id="toc-purpose" class="nav-link" data-scroll-target="#purpose">Purpose</a></li>
+  <li><a href="#highlights" id="toc-highlights" class="nav-link" data-scroll-target="#highlights">Highlights</a></li>
+  </ul></li>
   <li><a href="#about-the-data" id="toc-about-the-data" class="nav-link" data-scroll-target="#about-the-data">About the data</a></li>
   <li><a href="#data-cleaning-and-processing" id="toc-data-cleaning-and-processing" class="nav-link" data-scroll-target="#data-cleaning-and-processing">Data Cleaning and Processing</a></li>
   <li><a href="#find-suitable-locations" id="toc-find-suitable-locations" class="nav-link" data-scroll-target="#find-suitable-locations">Find suitable locations</a>
@@ -233,16 +237,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="background" class="level2">
-<h2 class="anchored" data-anchor-id="background">Background</h2>
+<section id="about" class="level2">
+<h2 class="anchored" data-anchor-id="about">About</h2>
+<section id="purpose" class="level3">
+<h3 class="anchored" data-anchor-id="purpose">Purpose</h3>
 <p>This assignment explores the suitable area for marine aquaculture along the West Coast of the United States, particularly for oysters (assigned choice) and squids (personal choice). The deliverables include a map of suitable habitat areas and the area broken down by region (Washington, Oregon, Northern California, Central California, and Southern California) for oysters and squids.</p>
+</section>
+<section id="highlights" class="level3">
+<h3 class="anchored" data-anchor-id="highlights">Highlights</h3>
+<ul>
+<li>Raster data wrangling</li>
+<li>Raster operation using <code>terra</code></li>
+</ul>
+</section>
 </section>
 <section id="about-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="about-the-data">About the data</h2>
 <ul>
-<li>Aquaculture suitable growing conditions: <a href="">SeaLifeBase</a></li>
-<li>Sea surface temperature: <a href="">NOAA 5km Daily Global Satellite Sea Surface Temperature Anomaly v3.1</a></li>
-<li>Bathymetry: <a href="">General Bathymetric Chart of the Oceans</a></li>
+<li>Aquaculture suitable growing conditions: <a href="https://www.sealifebase.ca/search.php">SeaLifeBase</a></li>
+<li>Sea surface temperature: <a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php">NOAA 5km Daily Global Satellite Sea Surface Temperature Anomaly v3.1</a></li>
+<li>Bathymetry: <a href="https://www.gebco.net/data-products/gridded-bathymetry-data#area">General Bathymetric Chart of the Oceans</a></li>
 <li>Exclusive Economic Zones: <a href="">Marineregions.org</a></li>
 </ul>
 </section>
@@ -291,6 +305,7 @@ CRS matches: TRUE</code></pre>
 </section>
 <section id="find-suitable-locations" class="level2">
 <h2 class="anchored" data-anchor-id="find-suitable-locations">Find suitable locations</h2>
+<p>Suitable habitats are based on SST and depth, so we stacked the raster for analysis.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -428,7 +443,8 @@ Washington                        16342.111</code></pre>
 <section id="acknowledgements" class="level2">
 <h2 class="anchored" data-anchor-id="acknowledgements">Acknowledgements</h2>
 <p>Instructor: Annie Adams<br>
-Teaching Assistant: Mary Salami</p>
+Teaching Assistant: Mary Salami<br>
+EDS223: Geospatial and Remote Sensing</p>
 
 
 </section>
