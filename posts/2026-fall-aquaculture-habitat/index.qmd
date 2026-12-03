@@ -12,13 +12,18 @@ code-fold: true
 draft: false
 ---
 
-## Background
+## About
+### Purpose
 This assignment explores the suitable area for marine aquaculture along the West Coast of the United States, particularly for oysters (assigned choice) and squids (personal choice). The deliverables include a map of suitable habitat areas and the area broken down by region (Washington, Oregon, Northern California, Central California, and Southern California) for oysters and squids.
 
+### Highlights
+- Raster data wrangling
+- Raster operation using `terra`
+
 ## About the data
-- Aquaculture suitable growing conditions: [SeaLifeBase]()
-- Sea surface temperature: [NOAA 5km Daily Global Satellite Sea Surface Temperature Anomaly v3.1]()
-- Bathymetry: [General Bathymetric Chart of the Oceans]()
+- Aquaculture suitable growing conditions: [SeaLifeBase](https://www.sealifebase.ca/search.php)
+- Sea surface temperature: [NOAA 5km Daily Global Satellite Sea Surface Temperature Anomaly v3.1](https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php)
+- Bathymetry: [General Bathymetric Chart of the Oceans](https://www.gebco.net/data-products/gridded-bathymetry-data#area)
 - Exclusive Economic Zones: [Marineregions.org]()
 
 
@@ -83,6 +88,8 @@ cat("CRS matches:", same.crs(depth_crop_resamp, mean_sst))
 ```
 
 ## Find suitable locations
+
+Suitable habitats are based on SST and depth, so we stacked the raster for analysis.
 
 ```{r}
 # stack mean_sst and depth
@@ -174,4 +181,5 @@ The repository containing all the code for this analysis can be found [here](htt
 
 ## Acknowledgements
 Instructor: Annie Adams\
-Teaching Assistant: Mary Salami
+Teaching Assistant: Mary Salami\
+EDS223: Geospatial and Remote Sensing
