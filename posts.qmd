@@ -1,5 +1,5 @@
 ---
-title: "MEDS"
+title: "Blog"
 subtitle: "Check out all the things I've done during my time at Bren!"
 listing:
     contents: posts # must match folder name for your blog posts
