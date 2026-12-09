@@ -10,7 +10,7 @@
 <meta name="dcterms.date" content="2026-12-02">
 <meta name="description" content="A spatial analysis of suitable habitats for oysters and squids">
 
-<title>Prioritizing potential aquaculture – Kelly Loo</title>
+<title>Prioritizing Suitable Marine Aquaculture Habitats – Kelly Loo</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -64,7 +64,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -83,7 +102,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-3023d2722363148313c42b30c28cd39b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ab65b4dd77d4c2428bf29d17ee89c88b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -144,7 +163,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../posts.html"> 
-<span class="menu-text">MEDS</span></a>
+<span class="menu-text">Blog</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../interests.html"> 
@@ -170,16 +189,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#purpose" id="toc-purpose" class="nav-link" data-scroll-target="#purpose">Purpose</a></li>
   <li><a href="#highlights" id="toc-highlights" class="nav-link" data-scroll-target="#highlights">Highlights</a></li>
-  </ul></li>
   <li><a href="#about-the-data" id="toc-about-the-data" class="nav-link" data-scroll-target="#about-the-data">About the data</a></li>
-  <li><a href="#data-cleaning-and-processing" id="toc-data-cleaning-and-processing" class="nav-link" data-scroll-target="#data-cleaning-and-processing">Data Cleaning and Processing</a></li>
-  <li><a href="#find-suitable-locations" id="toc-find-suitable-locations" class="nav-link" data-scroll-target="#find-suitable-locations">Find suitable locations</a>
+  </ul></li>
+  <li><a href="#data-cleaning-and-processing" id="toc-data-cleaning-and-processing" class="nav-link" data-scroll-target="#data-cleaning-and-processing">1. Data Cleaning and Processing</a></li>
+  <li><a href="#find-suitable-locations" id="toc-find-suitable-locations" class="nav-link" data-scroll-target="#find-suitable-locations">2. Find Suitable Locations</a>
   <ul class="collapse">
   <li><a href="#oyster-habitat" id="toc-oyster-habitat" class="nav-link" data-scroll-target="#oyster-habitat">Oyster habitat</a></li>
   <li><a href="#squid-habitat" id="toc-squid-habitat" class="nav-link" data-scroll-target="#squid-habitat">Squid habitat</a></li>
   </ul></li>
   <li><a href="#reflection" id="toc-reflection" class="nav-link" data-scroll-target="#reflection">Reflection</a></li>
-  <li><a href="#github" id="toc-github" class="nav-link" data-scroll-target="#github">GitHub</a></li>
   <li><a href="#acknowledgements" id="toc-acknowledgements" class="nav-link" data-scroll-target="#acknowledgements">Acknowledgements</a></li>
   </ul>
 </nav>
@@ -189,7 +207,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Prioritizing potential aquaculture</h1>
+<h1 class="title">Prioritizing Suitable Marine Aquaculture Habitats</h1>
   <div class="quarto-categories">
     <div class="quarto-category">R</div>
     <div class="quarto-category">MEDS</div>
@@ -241,27 +259,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="about">About</h2>
 <section id="purpose" class="level3">
 <h3 class="anchored" data-anchor-id="purpose">Purpose</h3>
-<p>This assignment explores the suitable area for marine aquaculture along the West Coast of the United States, particularly for oysters (assigned choice) and squids (personal choice). The deliverables include a map of suitable habitat areas and the area broken down by region (Washington, Oregon, Northern California, Central California, and Southern California) for oysters and squids.</p>
+<p>Wild fishery harvests are unable to keep up with the growing demand for seafood due to their limited ability to expand. However, Gentry et al.&nbsp;claims that less than 0.015% of global ocean area is needed to solve this issue, so long as the zone conditions are suitable. Political and socioeconomic constraints are taken into account in this estimate. Suitable areas are those with high potential productivity, which is defined by the species’ thermal threshold range and growth performance index, or physical space to grow, amongst many others <span class="citation" data-cites="gentry2017">(<a href="#ref-gentry2017" role="doc-biblioref">Gentry et al. 2017</a>)</span>. In this analysis, we will be using temperature and depth to determine habitable zones for ideal aquaculture species.</p>
+<p>We are interested in the suitable area for marine aquaculture along the West Coast of the United States, particularly for oysters and squids. Ecologically, oysters are excellent water filters, and for humans, they are a delicacy packed with nutrients <span class="citation" data-cites="kubala2023">(<a href="#ref-kubala2023" role="doc-biblioref">Kubala 2023</a>)</span>. For squids, they are a link in the food chain, and are also ideal for sustainable fishing due to their short lifespan and high reproducibility rate <span class="citation" data-cites="zinni2022">(<a href="#ref-zinni2022" role="doc-biblioref">Zinni 2022</a>)</span>.</p>
+<p>We are interested in seeing which region along the United States west coast is the best habitat for oysters and squids respectively.</p>
+<p><img src="../../images/eds223/fish-farming-sea_1436128142.jpeg" class="img-fluid" alt="aquaculture"> Aquaculture tanks. <span class="citation" data-cites="nsf">(<a href="#ref-nsf" role="doc-biblioref">NSF, n.d.</a>)</span></p>
 </section>
 <section id="highlights" class="level3">
 <h3 class="anchored" data-anchor-id="highlights">Highlights</h3>
 <ul>
 <li>Raster data wrangling</li>
 <li>Raster operation using <code>terra</code></li>
+<li>Spatial mapping with <code>tmap</code></li>
 </ul>
+<p>The GitHub repository with more content for this analysis can be found <a href="https://github.com/kloo49/kloo49.github.io/tree/main/posts/potential-aquaculture">here</a>.</p>
 </section>
+<section id="about-the-data" class="level3">
+<h3 class="anchored" data-anchor-id="about-the-data">About the data</h3>
+<p>The first dataset is the aquaculture suitable growing conditions accessed through <a href="https://www.sealifebase.ca/search.php">SeaLifeBase</a>. This is a database of suitable temperature and depth range for marine aquaculture.</p>
+<p>The second dataset is from <a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php">NOAA 5km Daily Global Satellite Sea Surface Temperature Anomaly v3.1</a>. It is a raster of the average annual sea surface temperature from 2008 to 2012.</p>
+<p>The third dataset is bathymetry data from <a href="https://www.gebco.net/data-products/gridded-bathymetry-data#area">General Bathymetric Chart of the Oceans</a>. It is a raster data of ocean floor depth.</p>
+<p>The fourth dataset is the Exclusive Economic Zones (EEZs) from <a href="Marineregions.org">Marineregions.org</a> by the Flanders Marine Institute. EEZs are no more than 200 nautical miles from territoral sea baseline and adjacent to the 12 nautical mile territorial sea. The boundary is extent of the jurisdiction coastal nations have over natural resources <span class="citation" data-cites="noaa2026">(<a href="#ref-noaa2026" role="doc-biblioref">NOAA 2026</a>)</span>. This is a vector data with polygons of the EEZs.</p>
 </section>
-<section id="about-the-data" class="level2">
-<h2 class="anchored" data-anchor-id="about-the-data">About the data</h2>
-<ul>
-<li>Aquaculture suitable growing conditions: <a href="https://www.sealifebase.ca/search.php">SeaLifeBase</a></li>
-<li>Sea surface temperature: <a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php">NOAA 5km Daily Global Satellite Sea Surface Temperature Anomaly v3.1</a></li>
-<li>Bathymetry: <a href="https://www.gebco.net/data-products/gridded-bathymetry-data#area">General Bathymetric Chart of the Oceans</a></li>
-<li>Exclusive Economic Zones: <a href="">Marineregions.org</a></li>
-</ul>
 </section>
 <section id="data-cleaning-and-processing" class="level2">
-<h2 class="anchored" data-anchor-id="data-cleaning-and-processing">Data Cleaning and Processing</h2>
+<h2 class="anchored" data-anchor-id="data-cleaning-and-processing">1. Data Cleaning and Processing</h2>
 <p>The sea surface temperature (SST) data spans from 2008 to 2012. Since the information collected over the years are the same spatially, we are able to stack the SST rasters. After stacking the raster, we are interested in the mean SST over the years. We are then able to take the average of the SST rasters we just stacked.</p>
 <div class="cell">
 <details class="code-fold">
@@ -304,84 +325,79 @@ CRS matches: TRUE</code></pre>
 </div>
 </section>
 <section id="find-suitable-locations" class="level2">
-<h2 class="anchored" data-anchor-id="find-suitable-locations">Find suitable locations</h2>
-<p>Suitable habitats are based on SST and depth, so we stacked the raster for analysis.</p>
+<h2 class="anchored" data-anchor-id="find-suitable-locations">2. Find Suitable Locations</h2>
+<p>Suitable habitats are based on SST and depth, so we stacked the two rasters that we cleaned in step 1 for analysis.</p>
 <div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># stack mean_sst and depth</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>mean_sst_depth <span class="ot">&lt;-</span> <span class="fu">c</span>(mean_sst, depth_crop_resamp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
 </div>
-<p>In this analysis, we have two species that we are interested in.</p>
+<p>Since we are interested in two species (oysters and squids), it is beneficial to create a function to plot and calculate suitable habitats given suitable aquaculture temperature and depth range. The outputs of the function are a map of EEZs colored by suitable area, and a table with the corresponding areas.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>map_habitat <span class="ot">&lt;-</span> <span class="cf">function</span>(mintemp, maxtemp, mindepth, maxdepth,name){</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># define reclassify for sst</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  rcl_sst <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="sc">-</span><span class="cn">Inf</span>, mintemp, <span class="dv">0</span>,</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    mintemp, maxtemp, <span class="dv">1</span>,</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    maxtemp, <span class="cn">Inf</span>, <span class="dv">0</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  ), <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># define reclassify for oyster depth</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  rcl_depth <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="sc">-</span><span class="cn">Inf</span>, mindepth, <span class="dv">0</span>,</span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    mindepth, maxdepth, <span class="dv">1</span>,</span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    maxdepth, <span class="cn">Inf</span>, <span class="dv">0</span></span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>  ), <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  sst_zones <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(<span class="fu">classify</span>(mean_sst_depth[[<span class="dv">1</span>]], <span class="at">rcl =</span> rcl_sst))</span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>  depth_zones <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(<span class="fu">classify</span>(mean_sst_depth[[<span class="dv">2</span>]], <span class="at">rcl =</span> rcl_depth))</span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Find suitable habitats</span></span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  habitat_zone <span class="ot">=</span> <span class="fu">as.factor</span>(sst_zones <span class="sc">*</span> depth_zones)</span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">levels</span>(habitat_zone) <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">value =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>,</span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"Not-Suitable"</span>, <span class="st">"Suitable"</span>)</span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Determine most suitable EEZ</span></span>
-<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>  hab_area <span class="ot">&lt;-</span> <span class="fu">cellSize</span>(habitat_zone, <span class="at">unit =</span> <span class="st">'km'</span>, <span class="at">mask =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>  suitable_area <span class="ot">=</span> habitat_zone <span class="sc">*</span> hab_area</span>
-<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>  eez_priority <span class="ot">&lt;-</span> <span class="fu">zonal</span>(suitable_area, <span class="fu">vect</span>(regions), <span class="at">fun =</span> <span class="st">'sum'</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>  count_by_region <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">rgn =</span> regions<span class="sc">$</span>rgn, </span>
-<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>                           <span class="at">area_priority_km2 =</span> eez_priority)</span>
-<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Join count_by_region and regions to get the geometry</span></span>
-<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>  eez_suitable <span class="ot">&lt;-</span> <span class="fu">left_join</span>(count_by_region, regions, <span class="at">by =</span> <span class="st">'rgn'</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="fu">c</span>(<span class="st">'rgn'</span>,<span class="st">'rgn_key'</span>,<span class="st">'label'</span>,<span class="st">'geometry'</span>)) <span class="sc">|&gt;</span> </span>
-<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">st_as_sf</span>()</span>
-<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Make map</span></span>
-<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>  map <span class="ot">&lt;-</span> <span class="fu">tm_basemap</span>(<span class="at">server =</span> <span class="st">"Esri.WorldTopoMap"</span>) <span class="sc">+</span></span>
-<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_title</span>(<span class="fu">paste</span>(<span class="st">"Suitable Habitats for"</span>,name)) <span class="sc">+</span></span>
-<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_graticules</span>() <span class="sc">+</span></span>
-<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">'bottom'</span>,<span class="st">'LEFT'</span>), <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_shape</span>(eez_suitable) <span class="sc">+</span></span>
-<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">'label'</span>,</span>
-<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>                  <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title=</span><span class="st">"Suitable Area (km^2)"</span>),</span>
-<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>                  <span class="at">fill_alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
-<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tm_text</span>(<span class="st">'rgn_key'</span>, <span class="at">size =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tm_layout</span>(<span class="at">component.autoscale =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Display the outputs</span></span>
-<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(map)</span>
-<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a>  <span class="fu">names</span>(count_by_region) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">'region'</span>,<span class="st">'suitable area (km^2)'</span>)</span>
-<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">kable</span>(count_by_region, <span class="at">format =</span> <span class="st">'simple'</span>))</span>
-<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Define function to map suitable EEZs per species</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>map_habitat <span class="ot">&lt;-</span> <span class="cf">function</span>(mintemp, maxtemp, mindepth, maxdepth,name){</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># define reclassify for sst</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  rcl_sst <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="sc">-</span><span class="cn">Inf</span>, mintemp, <span class="dv">0</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    mintemp, maxtemp, <span class="dv">1</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    maxtemp, <span class="cn">Inf</span>, <span class="dv">0</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  ), <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># define reclassify for oyster depth</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  rcl_depth <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="sc">-</span><span class="cn">Inf</span>, mindepth, <span class="dv">0</span>,</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    mindepth, maxdepth, <span class="dv">1</span>,</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    maxdepth, <span class="cn">Inf</span>, <span class="dv">0</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  ), <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>  sst_zones <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(<span class="fu">classify</span>(mean_sst_depth[[<span class="dv">1</span>]], <span class="at">rcl =</span> rcl_sst))</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  depth_zones <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(<span class="fu">classify</span>(mean_sst_depth[[<span class="dv">2</span>]], <span class="at">rcl =</span> rcl_depth))</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Find suitable habitats</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  habitat_zone <span class="ot">=</span> <span class="fu">as.factor</span>(sst_zones <span class="sc">*</span> depth_zones)</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">levels</span>(habitat_zone) <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">value =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>,</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"Not-Suitable"</span>, <span class="st">"Suitable"</span>)</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Determine most suitable EEZ</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>  hab_area <span class="ot">&lt;-</span> <span class="fu">cellSize</span>(habitat_zone, <span class="at">unit =</span> <span class="st">'km'</span>, <span class="at">mask =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>  suitable_area <span class="ot">=</span> habitat_zone <span class="sc">*</span> hab_area</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>  eez_priority <span class="ot">&lt;-</span> <span class="fu">zonal</span>(suitable_area, <span class="fu">vect</span>(regions), <span class="at">fun =</span> <span class="st">'sum'</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>  count_by_region <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">rgn =</span> regions<span class="sc">$</span>rgn, </span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>                           <span class="at">area_priority_km2 =</span> eez_priority)</span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Join count_by_region and regions to get the geometry</span></span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>  eez_suitable <span class="ot">&lt;-</span> <span class="fu">left_join</span>(count_by_region, regions, <span class="at">by =</span> <span class="st">'rgn'</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="fu">c</span>(<span class="st">'rgn'</span>,<span class="st">'rgn_key'</span>,<span class="st">'label'</span>,<span class="st">'geometry'</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>    <span class="fu">st_as_sf</span>()</span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Make map</span></span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>  map <span class="ot">&lt;-</span> <span class="fu">tm_basemap</span>(<span class="at">server =</span> <span class="st">"Esri.WorldTopoMap"</span>) <span class="sc">+</span></span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_title</span>(<span class="fu">paste</span>(<span class="st">"Suitable Habitats for"</span>,name)) <span class="sc">+</span></span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_graticules</span>() <span class="sc">+</span></span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">'bottom'</span>,<span class="st">'LEFT'</span>), <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_shape</span>(eez_suitable) <span class="sc">+</span></span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">'label'</span>,</span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>                  <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title=</span><span class="st">"Suitable Area (km^2)"</span>),</span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>                  <span class="at">fill_alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tm_text</span>(<span class="st">'rgn_key'</span>, <span class="at">size =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tm_layout</span>(<span class="at">component.autoscale =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Display the outputs</span></span>
+<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(map)</span>
+<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a>  <span class="fu">names</span>(count_by_region) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">'region'</span>,<span class="st">'suitable area (km^2)'</span>)</span>
+<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">kable</span>(count_by_region, <span class="at">format =</span> <span class="st">'simple'</span>))</span>
+<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <section id="oyster-habitat" class="level3">
 <h3 class="anchored" data-anchor-id="oyster-habitat">Oyster habitat</h3>
 <div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Make map of oysters</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">map_habitat</span>(<span class="dv">11</span>,<span class="dv">30</span>,<span class="sc">-</span><span class="dv">70</span>,<span class="dv">0</span>,<span class="st">"Oysters"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -405,11 +421,8 @@ Washington                        3210.7111</code></pre>
 <section id="squid-habitat" class="level3">
 <h3 class="anchored" data-anchor-id="squid-habitat">Squid habitat</h3>
 <div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Make map of the common squid</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">map_habitat</span>(<span class="dv">10</span>,<span class="dv">14</span>,<span class="sc">-</span><span class="dv">700</span>,<span class="dv">0</span>,<span class="st">'Squids'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -436,10 +449,6 @@ Washington                        16342.111</code></pre>
 <p>Looking at the maps, oysters have a small sliver of habitable areas. Oysters have a predominantly suitable habitat in Washington, then Central California, with Northern California having the least area for suitable habitats.</p>
 <p>For squids, the area for suitable habitats are larger, with Oregon and Washington having the top two largest area. Southern California has the smallest area for suitable habitats for squids.</p>
 </section>
-<section id="github" class="level2">
-<h2 class="anchored" data-anchor-id="github">GitHub</h2>
-<p>The repository containing all the code for this analysis can be found <a href="https://github.com/kloo49/kloo49.github.io/tree/main/posts/potential-aquaculture">here</a>.</p>
-</section>
 <section id="acknowledgements" class="level2">
 <h2 class="anchored" data-anchor-id="acknowledgements">Acknowledgements</h2>
 <p>Instructor: Annie Adams<br>
@@ -447,18 +456,35 @@ Teaching Assistant: Mary Salami<br>
 EDS223: Geospatial and Remote Sensing</p>
 
 
+
 </section>
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{loo2026,
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-gentry2017" class="csl-entry" role="listitem">
+Gentry, Rebecca R., Halley E. Froehlich, Dietmar Grimm, et al. 2017. <span>“Mapping the Global Potential for Marine Aquaculture.”</span> <em>Nature Ecology &amp; Evolution</em> 1 (9): 1317–24.
+</div>
+<div id="ref-kubala2023" class="csl-entry" role="listitem">
+Kubala, Jillian. 2023. <span>“Are Oysters Good for You? Benefits and Dangers.”</span> June 13. <a href="https://www.healthline.com/nutrition/oysters">https://www.healthline.com/nutrition/oysters</a>.
+</div>
+<div id="ref-noaa2026" class="csl-entry" role="listitem">
+NOAA. 2026. <span>“What Is the EEZ?”</span> September 23. <a href="https://oceanservice.noaa.gov/facts/eez.html">https://oceanservice.noaa.gov/facts/eez.html</a>.
+</div>
+<div id="ref-nsf" class="csl-entry" role="listitem">
+NSF. n.d. <span>“Food Agriculture, Aquaculture and Fisheries.”</span> <a href="https://www.nsf.org/food-beverage/food-agriculture-aquaculture-fisheries">https://www.nsf.org/food-beverage/food-agriculture-aquaculture-fisheries</a>.
+</div>
+<div id="ref-zinni2022" class="csl-entry" role="listitem">
+Zinni, Yasmin. 2022. <span>“What Is a Squid’s Role in the Ecosystem?”</span> March 24. <a href="https://www.sciencing.com/squids-role-ecosystem-5825846/">https://www.sciencing.com/squids-role-ecosystem-5825846/</a>.
+</div>
+</div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{loo2026,
   author = {Loo, Kelly},
-  title = {Prioritizing Potential Aquaculture},
+  title = {Prioritizing {Suitable} {Marine} {Aquaculture} {Habitats}},
   date = {2026-12-02},
   url = {https://kloo49.github.io/posts/2026-fall-aquaculture/},
   langid = {en}
 }
 </code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-loo2026" class="csl-entry quarto-appendix-citeas" role="listitem">
-Loo, Kelly. 2026. <span>“Prioritizing Potential Aquaculture.”</span>
-December 2. <a href="https://kloo49.github.io/posts/2026-fall-aquaculture/">https://kloo49.github.io/posts/2026-fall-aquaculture/</a>.
+Loo, Kelly. 2026. <span>“Prioritizing Suitable Marine Aquaculture
+Habitats.”</span> December 2. <a href="https://kloo49.github.io/posts/2026-fall-aquaculture/">https://kloo49.github.io/posts/2026-fall-aquaculture/</a>.
 </div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

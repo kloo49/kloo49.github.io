@@ -1,30 +1,44 @@
 ---
-title: "Prioritizing potential aquaculture"
+title: "Prioritizing Suitable Marine Aquaculture Habitats"
 description: "A spatial analysis of suitable habitats for oysters and squids"
 date: 2026-12-02
 categories: [R, MEDS, Geospatial]
-# bibliography: references.bib
+bibliography: references.bib
 citation:
   url: https://kloo49.github.io/posts/2026-fall-aquaculture/
 execute:
   freeze: true
+image: /images/eds223/fish-farming-sea_1436128142.jpeg
 code-fold: true
 draft: false
 ---
 
 ## About
 ### Purpose
-This assignment explores the suitable area for marine aquaculture along the West Coast of the United States, particularly for oysters (assigned choice) and squids (personal choice). The deliverables include a map of suitable habitat areas and the area broken down by region (Washington, Oregon, Northern California, Central California, and Southern California) for oysters and squids.
+Wild fishery harvests are unable to keep up with the growing demand for seafood due to their limited ability to expand. However, Gentry et al. claims that less than 0.015% of global ocean area is needed to solve this issue, so long as the zone conditions are suitable. Political and socioeconomic constraints are taken into account in this estimate. Suitable areas are those with high potential productivity, which is defined by the species' thermal threshold range and growth performance index, or physical space to grow, amongst many others [@gentry2017]. In this analysis, we will be using temperature and depth to determine habitable zones for ideal aquaculture species.
+
+We are interested in the suitable area for marine aquaculture along the West Coast of the United States, particularly for oysters and squids. Ecologically, oysters are excellent water filters, and for humans, they are a delicacy packed with nutrients [@kubala2023]. For squids, they are a link in the food chain, and are also ideal for sustainable fishing due to their short lifespan and high reproducibility rate [@zinni2022].
+
+We are interested in seeing which region along the United States west coast is the best habitat for oysters and squids respectively.
+
+![aquaculture](/images/eds223/fish-farming-sea_1436128142.jpeg)
+Aquaculture tanks. [@nsf]
 
 ### Highlights
 - Raster data wrangling
 - Raster operation using `terra`
+- Spatial mapping with `tmap`
 
-## About the data
-- Aquaculture suitable growing conditions: [SeaLifeBase](https://www.sealifebase.ca/search.php)
-- Sea surface temperature: [NOAA 5km Daily Global Satellite Sea Surface Temperature Anomaly v3.1](https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php)
-- Bathymetry: [General Bathymetric Chart of the Oceans](https://www.gebco.net/data-products/gridded-bathymetry-data#area)
-- Exclusive Economic Zones: [Marineregions.org]()
+The GitHub repository with more content for this analysis can be found [here](https://github.com/kloo49/kloo49.github.io/tree/main/posts/potential-aquaculture).
+
+### About the data
+The first dataset is the aquaculture suitable growing conditions accessed through [SeaLifeBase](https://www.sealifebase.ca/search.php). This is a database of suitable temperature and depth range for marine aquaculture.
+
+The second dataset is from [NOAA 5km Daily Global Satellite Sea Surface Temperature Anomaly v3.1](https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php). It is a raster of the average annual sea surface temperature from 2008 to 2012.
+
+The third dataset is bathymetry data from [General Bathymetric Chart of the Oceans](https://www.gebco.net/data-products/gridded-bathymetry-data#area). It is a raster data of ocean floor depth.
+
+The fourth dataset is the Exclusive Economic Zones (EEZs) from [Marineregions.org](Marineregions.org) by the Flanders Marine Institute. EEZs are no more than 200 nautical miles from territoral sea baseline and adjacent to the 12 nautical mile territorial sea. The boundary is extent of the jurisdiction coastal nations have over natural resources [@noaa2026]. This is a vector data with polygons of the EEZs.
 
 
 ```{r load-library}
@@ -49,7 +63,7 @@ depth <- rast('data/depth.tif')
 regions <- st_read('data/wc_regions_clean.shp')
 ```
 
-## Data Cleaning and Processing
+## 1. Data Cleaning and Processing
 
 The sea surface temperature (SST) data spans from 2008 to 2012. Since the information collected over the years are the same spatially, we are able to stack the SST rasters. After stacking the raster, we are interested in the mean SST over the years. We are then able to take the average of the SST rasters we just stacked.
 
@@ -87,18 +101,20 @@ cat("Resolution matches:", res(depth_crop_resamp) == res(mean_sst),'\n')
 cat("CRS matches:", same.crs(depth_crop_resamp, mean_sst))
 ```
 
-## Find suitable locations
+## 2. Find Suitable Locations
 
-Suitable habitats are based on SST and depth, so we stacked the raster for analysis.
+Suitable habitats are based on SST and depth, so we stacked the two rasters that we cleaned in step 1 for analysis.
 
 ```{r}
+#| code-fold: False
 # stack mean_sst and depth
 mean_sst_depth <- c(mean_sst, depth_crop_resamp)
 ```
 
-In this analysis, we have two species that we are interested in. 
+Since we are interested in two species (oysters and squids), it is beneficial to create a function to plot and calculate suitable habitats given suitable aquaculture temperature and depth range. The outputs of the function are a map of EEZs colored by suitable area, and a table with the corresponding areas.
 
 ```{r}
+# Define function to map suitable EEZs per species
 map_habitat <- function(mintemp, maxtemp, mindepth, maxdepth,name){
   # define reclassify for sst
   rcl_sst <- matrix(c(
@@ -159,14 +175,16 @@ map_habitat <- function(mintemp, maxtemp, mindepth, maxdepth,name){
 ### Oyster habitat
 ```{r}
 #| warning: False
-# Make map of oysters
+#| code-fold: False
+# Make map of oysters with map_habitat function
 map_habitat(11,30,-70,0,"Oysters")
 ```
 
 ### Squid habitat
 ```{r}
 #| warning: False
-# Make map of the common squid
+#| code-fold: False
+# Make map of the common squid with map_habitat function
 map_habitat(10,14,-700,0,'Squids')
 ```
 
@@ -175,9 +193,6 @@ map_habitat(10,14,-700,0,'Squids')
 Looking at the maps, oysters have a small sliver of habitable areas. Oysters have a predominantly suitable habitat in Washington, then Central California, with Northern California having the least area for suitable habitats.
 
 For squids, the area for suitable habitats are larger, with Oregon and Washington having the top two largest area. Southern California has the smallest area for suitable habitats for squids.
-
-## GitHub
-The repository containing all the code for this analysis can be found [here](https://github.com/kloo49/kloo49.github.io/tree/main/posts/potential-aquaculture).
 
 ## Acknowledgements
 Instructor: Annie Adams\
