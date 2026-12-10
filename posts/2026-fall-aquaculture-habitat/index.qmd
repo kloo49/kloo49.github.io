@@ -13,11 +13,9 @@ code-fold: true
 draft: false
 ---
 
-![aquaculture](/images/eds223/fish-farming-sea_1436128142.jpeg)
-Aquaculture tanks. [@nsf]
+![Aquaculture tanks. [@nsf]](/images/eds223/fish-farming-sea_1436128142.jpeg)
 
 ## About
-
 ### Purpose
 Wild fishery harvests are unable to keep up with the growing demand for seafood due to their limited ability to expand. However, Gentry et al. claims that less than 0.015% of global ocean area is needed to solve this issue, so long as the zone conditions are suitable, all while taking political and socioeconomic constraints are taken into account. Suitable areas are defined as areas with high potential productivity, which is determined by the species' thermal threshold range and growth performance index, or physical space to grow, amongst many others [@gentry2017]. In this analysis, **sea surface temperature** and **depth** will be used to determine habitable zones for ideal aquaculture species.
 
