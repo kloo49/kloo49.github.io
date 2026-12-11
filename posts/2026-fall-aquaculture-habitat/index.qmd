@@ -17,12 +17,12 @@ draft: false
 
 ## About
 ### Purpose
-Wild fishery harvests are unable to keep up with the growing demand for seafood due to their limited ability to expand. However, Gentry et al. claims that less than 0.015% of global ocean area is needed to solve this issue, so long as the zone conditions are suitable, all while taking political and socioeconomic constraints are taken into account. Suitable areas are defined as areas with high potential productivity, which is determined by the species' thermal threshold range and growth performance index, or physical space to grow, amongst many others [@gentry2017]. In this analysis, **sea surface temperature** and **depth** will be used to determine habitable zones for ideal aquaculture species.
+Wild fishery harvests are unable to keep up with the growing demand for seafood due to their limited ability to expand. However, Gentry et al. claims that less than 0.015% of global ocean area is needed to solve this issue, so long as the zone conditions are suitable, all while taking political and socioeconomic constraints are taken into account [@gentry2017]. Suitable areas are defined as areas with high potential productivity, which is determined by the species' thermal threshold range and growth performance index, or physical space to grow, amongst many others [@gentry2017]. In this analysis, **sea surface temperature** and **depth** will be used to determine habitable zones for ideal aquaculture species.
 
 ### Motivation
 The suitable area for marine aquaculture in this analysis is along the **West Coast of the United States**, with a focus on **oysters** and **squids**.
 
-Ecologically, oysters are excellent water filters, and for humans, they are a delicacy packed with nutrients [@kubala2023]. For squids, they are an essential link in the food chain, and are also ideal for sustainable fishing due to their short lifespan and high reproducibility rate [@zinni2022]. The suitable regions will be broken down by Exclusive Economic Zones (EEZs). EEZs are no more than 200 nautical miles from territoral sea baseline and adjacent to the 12 nautical mile territorial sea. The boundary is the extent of jurisdiction coastal nations have over natural resources [@noaa2026].
+Ecologically, oysters are excellent water filters, and for humans, they are a delicacy packed with nutrients [@kubala2023]. Squids are an essential link in the food chain, and are also ideal for sustainable fishing due to their short lifespan and high reproductive rate [@zinni2022]. The suitable regions will be broken down by Exclusive Economic Zones (EEZs). EEZs are no more than 200 nautical miles from territorial sea baseline and adjacent to the 12 nautical mile territorial sea. The boundary is the extent of jurisdiction coastal nations have over natural resources [@noaa2026].
 
 ### Highlights
 - Raster data operations using `terra`
@@ -73,11 +73,11 @@ sst <- c(sst2008, sst2009, sst2010, sst2011, sst2012)
 mean_sst_k <- app(sst, fun = 'mean')
 ```
 
-However, the SST were recorded in Kelvins, so these values have to convert these to Celcius.
+However, the SST were recorded in Kelvins, so these values have to be converted to Celsius.
 
 ```{r}
 #| warning: False
-mean_sst <- mean_sst_k - 273
+mean_sst <- mean_sst_k - 273.15
 ```
 
 Another factor of suitable aquaculture habitat is the depth. To be able to account for both SST and depth, the depth spatial data must match the mean SST raster, as well as the CRS. The depth data was resampled to match the resolution of the SST data using the bilinear method approach.
@@ -109,14 +109,14 @@ Suitable habitats are based on SST and depth. Both these rasters match in extent
 mean_sst_depth <- c(mean_sst, depth_crop_resamp)
 ```
 
-The two species of interest are oysters and squids. Defining a function to create a plot and calculate suitable habitats with **input of suitable aquaculture temperature and depth range** eases the analytical flow is repetitive across species. These two species are of interests as oysters are beneficial for water filtration, and squids are ideal for sustainable fishing practises.
+The two species of interest are oysters and squids. Defining a function to create a plot and calculate suitable habitats with **input of suitable aquaculture temperature and depth range** eases the analytical workflow as it is repetitive across species. These two species are of interests as oysters are beneficial for water filtration, and squids are ideal for sustainable fishing practises.
 
-The function `map_habitat` operates as follows:
+The function `map_habitat()` operates as follows:
 
 1. Reclassify and factor SST values as 0 (unsuitable) and 1 (suitable) based on minimum and maximum temperature input.
 2. Reclassify and factor depth values as 0 (unsuitable) and 1 (suitable) based on minimum and maximum depth input.
 3. Determine suitable habitats by multiplying the reclassified SST and depth values -- only cells with value of 1 in both rasters will turn up as suitable.
-4. Use `cellSize()` function to calculate the area in km^2 per EEZ.
+4. Use `cellSize()` function to calculate the area in km^2 per cell, then `zonal()` function sums up the area by EEZ.
 5. Plot the EEZ and color by size of suitable area. Return a table with the exact area for each EEZ.
 
 The outputs of the function are a map of EEZs colored by suitable area, and a table with the corresponding areas.
@@ -189,7 +189,7 @@ map_habitat <- function(mintemp, maxtemp, mindepth, maxdepth,name){
 
 ### Oyster habitat
 
-Oysters have a suitable SST range of 11-30°C and 0-70 meters in depth. Input these values into the function `make_habitat()` to find the most suitable areas.
+Oysters have a suitable SST range of 11-30°C and 0-70 meters in depth. Input these values into the function `map_habitat()` to find the most suitable areas.
 
 ```{r oyster-plot}
 #| warning: False
@@ -200,7 +200,7 @@ map_habitat(11,30,-70,0,"Oysters")
 
 ### Squid habitat
 
-Squids have a suitable SST range of 10-14°C and 0-700 meters in depth. Once again, input these values into the function `make_habitat()` to fnd the most suitable areas.
+Squids have a suitable SST range of 10-14°C and 0-700 meters in depth. Once again, input these values into the function `map_habitat()` to find the most suitable areas.
 
 ```{r squid-plot}
 #| warning: False
@@ -209,14 +209,14 @@ Squids have a suitable SST range of 10-14°C and 0-700 meters in depth. Once aga
 map_habitat(10,14,-700,0,'Squids')
 ```
 
-## Results and Discussion
+## 3. Results and Discussion
 ### Oyster habitat
 Looking at the map, oysters have a small sliver of habitable areas. The top three suitable habitats for oysters are Central California, Washington, and Southern California at 3,724.6, 3,210.71, and 3,062.2 $km^2$ respectively. Oregon has less than half the suitable area at 1,349.46 $km^2$, and Northern California has the smallest suitable area at 452.62 $km^2$. The large range in temperature makes oysters resistant to SST variation. The limiting factor for suitable oyster habitats is the shallow depth of 70 meters.
 
 ### Squid habitat
 The suitable habitat areas for squids are larger compared to oysters, with Oregon having the largest area at 25,343.06 $km^2$. Washington, Central California, and Northern California have a considerable amount of area that meets the suitable habitat criteria. The area are 16,342.11, 15,859.29, and 12,234.67 $km^2$ respectively. Southern California is the smallest with 4,406.06 $km^2$ in area for suitable habitats for squids. Although the temperature range is narrower for squids, the larger range in depth is most likely the reason behind the larger suitable area.
 
-Overall, the analysis shows where aquaculture has the most habitable area by EEZ. There is no one region that is the most suitable for both species. Having a spread of aquaculture is the most ideal for maximizing seafood production. This can be in the form of advising Central California, Washington, and Southern California aquafarms to include oysters, and Oregonian aquafarmers to prioritize squid farming. However, there are limitations to this study. There are other factors that determines most suitable area for aquaculture as listed in Gentry et al., such as nutrients from the environment, dissolved oxygen levels, etc. In future works, suitable habitats could also be determined with dissolved oxygen level data to have a closer representation to the real ocean conditions. This would most likely change the results from above. Despite this limitation, this analysis shows that the US west coast has a large potential for aquaculture. With appropriate planning across organizations, the rising demand for seafood could be satisfied while preserving local ecosystems.
+Overall, the analysis shows where aquaculture has the most habitable area by EEZ. There is no one region that is the most suitable for both species. Having a spread of aquaculture is the most ideal for maximizing seafood production. This can be in the form of advising Central California, Washington, and Southern California aquafarms to include oysters, and Oregonian aquafarmers to prioritize squid farming. However, there are limitations to this study. There are other factors that determines most suitable area for aquaculture as listed in Gentry et al., such as nutrients from the environment, dissolved oxygen levels, etc [@gentry2017]. In future works, suitable habitats could also be determined with dissolved oxygen level data to have a closer representation to the real ocean conditions. This would most likely change the results from above. Despite this limitation, this analysis shows that the US west coast has a large potential for aquaculture. With appropriate planning across organizations, the rising demand for seafood could be satisfied while preserving local ecosystems.
 
 ## Acknowledgements
 Instructor: Annie Adams\

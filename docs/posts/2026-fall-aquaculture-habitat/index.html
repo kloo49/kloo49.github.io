@@ -229,7 +229,7 @@ window.Quarto = {
   <li><a href="#oyster-habitat" id="toc-oyster-habitat" class="nav-link" data-scroll-target="#oyster-habitat">Oyster habitat</a></li>
   <li><a href="#squid-habitat" id="toc-squid-habitat" class="nav-link" data-scroll-target="#squid-habitat">Squid habitat</a></li>
   </ul></li>
-  <li><a href="#results-and-discussion" id="toc-results-and-discussion" class="nav-link" data-scroll-target="#results-and-discussion">Results and Discussion</a>
+  <li><a href="#results-and-discussion" id="toc-results-and-discussion" class="nav-link" data-scroll-target="#results-and-discussion">3. Results and Discussion</a>
   <ul class="collapse">
   <li><a href="#oyster-habitat-1" id="toc-oyster-habitat-1" class="nav-link" data-scroll-target="#oyster-habitat-1">Oyster habitat</a></li>
   <li><a href="#squid-habitat-1" id="toc-squid-habitat-1" class="nav-link" data-scroll-target="#squid-habitat-1">Squid habitat</a></li>
@@ -301,12 +301,12 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="about">About</h2>
 <section id="purpose" class="level3">
 <h3 class="anchored" data-anchor-id="purpose">Purpose</h3>
-<p>Wild fishery harvests are unable to keep up with the growing demand for seafood due to their limited ability to expand. However, Gentry et al.&nbsp;claims that less than 0.015% of global ocean area is needed to solve this issue, so long as the zone conditions are suitable, all while taking political and socioeconomic constraints are taken into account. Suitable areas are defined as areas with high potential productivity, which is determined by the species’ thermal threshold range and growth performance index, or physical space to grow, amongst many others <span class="citation" data-cites="gentry2017">(<a href="#ref-gentry2017" role="doc-biblioref">Gentry et al. 2017</a>)</span>. In this analysis, <strong>sea surface temperature</strong> and <strong>depth</strong> will be used to determine habitable zones for ideal aquaculture species.</p>
+<p>Wild fishery harvests are unable to keep up with the growing demand for seafood due to their limited ability to expand. However, Gentry et al.&nbsp;claims that less than 0.015% of global ocean area is needed to solve this issue, so long as the zone conditions are suitable, all while taking political and socioeconomic constraints are taken into account <span class="citation" data-cites="gentry2017">(<a href="#ref-gentry2017" role="doc-biblioref">Gentry et al. 2017</a>)</span>. Suitable areas are defined as areas with high potential productivity, which is determined by the species’ thermal threshold range and growth performance index, or physical space to grow, amongst many others <span class="citation" data-cites="gentry2017">(<a href="#ref-gentry2017" role="doc-biblioref">Gentry et al. 2017</a>)</span>. In this analysis, <strong>sea surface temperature</strong> and <strong>depth</strong> will be used to determine habitable zones for ideal aquaculture species.</p>
 </section>
 <section id="motivation" class="level3">
 <h3 class="anchored" data-anchor-id="motivation">Motivation</h3>
 <p>The suitable area for marine aquaculture in this analysis is along the <strong>West Coast of the United States</strong>, with a focus on <strong>oysters</strong> and <strong>squids</strong>.</p>
-<p>Ecologically, oysters are excellent water filters, and for humans, they are a delicacy packed with nutrients <span class="citation" data-cites="kubala2023">(<a href="#ref-kubala2023" role="doc-biblioref">Kubala 2023</a>)</span>. For squids, they are an essential link in the food chain, and are also ideal for sustainable fishing due to their short lifespan and high reproducibility rate <span class="citation" data-cites="zinni2022">(<a href="#ref-zinni2022" role="doc-biblioref">Zinni 2022</a>)</span>. The suitable regions will be broken down by Exclusive Economic Zones (EEZs). EEZs are no more than 200 nautical miles from territoral sea baseline and adjacent to the 12 nautical mile territorial sea. The boundary is the extent of jurisdiction coastal nations have over natural resources <span class="citation" data-cites="noaa2026">(<a href="#ref-noaa2026" role="doc-biblioref">NOAA 2026</a>)</span>.</p>
+<p>Ecologically, oysters are excellent water filters, and for humans, they are a delicacy packed with nutrients <span class="citation" data-cites="kubala2023">(<a href="#ref-kubala2023" role="doc-biblioref">Kubala 2023</a>)</span>. Squids are an essential link in the food chain, and are also ideal for sustainable fishing due to their short lifespan and high reproductive rate <span class="citation" data-cites="zinni2022">(<a href="#ref-zinni2022" role="doc-biblioref">Zinni 2022</a>)</span>. The suitable regions will be broken down by Exclusive Economic Zones (EEZs). EEZs are no more than 200 nautical miles from territorial sea baseline and adjacent to the 12 nautical mile territorial sea. The boundary is the extent of jurisdiction coastal nations have over natural resources <span class="citation" data-cites="noaa2026">(<a href="#ref-noaa2026" role="doc-biblioref">NOAA 2026</a>)</span>.</p>
 </section>
 <section id="highlights" class="level3">
 <h3 class="anchored" data-anchor-id="highlights">Highlights</h3>
@@ -357,11 +357,11 @@ window.Quarto = {
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>mean_sst_k <span class="ot">&lt;-</span> <span class="fu">app</span>(sst, <span class="at">fun =</span> <span class="st">'mean'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>However, the SST were recorded in Kelvins, so these values have to convert these to Celcius.</p>
+<p>However, the SST were recorded in Kelvins, so these values have to be converted to Celsius.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>mean_sst <span class="ot">&lt;-</span> mean_sst_k <span class="sc">-</span> <span class="dv">273</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>mean_sst <span class="ot">&lt;-</span> mean_sst_k <span class="sc">-</span> <span class="fl">273.15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Another factor of suitable aquaculture habitat is the depth. To be able to account for both SST and depth, the depth spatial data must match the mean SST raster, as well as the CRS. The depth data was resampled to match the resolution of the SST data using the bilinear method approach.</p>
@@ -396,13 +396,13 @@ CRS matches: TRUE</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># stack mean_sst and depth</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>mean_sst_depth <span class="ot">&lt;-</span> <span class="fu">c</span>(mean_sst, depth_crop_resamp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The two species of interest are oysters and squids. Defining a function to create a plot and calculate suitable habitats with <strong>input of suitable aquaculture temperature and depth range</strong> eases the analytical flow is repetitive across species. These two species are of interests as oysters are beneficial for water filtration, and squids are ideal for sustainable fishing practises.</p>
-<p>The function <code>map_habitat</code> operates as follows:</p>
+<p>The two species of interest are oysters and squids. Defining a function to create a plot and calculate suitable habitats with <strong>input of suitable aquaculture temperature and depth range</strong> eases the analytical workflow as it is repetitive across species. These two species are of interests as oysters are beneficial for water filtration, and squids are ideal for sustainable fishing practises.</p>
+<p>The function <code>map_habitat()</code> operates as follows:</p>
 <ol type="1">
 <li>Reclassify and factor SST values as 0 (unsuitable) and 1 (suitable) based on minimum and maximum temperature input.</li>
 <li>Reclassify and factor depth values as 0 (unsuitable) and 1 (suitable) based on minimum and maximum depth input.</li>
 <li>Determine suitable habitats by multiplying the reclassified SST and depth values – only cells with value of 1 in both rasters will turn up as suitable.</li>
-<li>Use <code>cellSize()</code> function to calculate the area in km^2 per EEZ.</li>
+<li>Use <code>cellSize()</code> function to calculate the area in km^2 per cell, then <code>zonal()</code> function sums up the area by EEZ.</li>
 <li>Plot the EEZ and color by size of suitable area. Return a table with the exact area for each EEZ.</li>
 </ol>
 <p>The outputs of the function are a map of EEZs colored by suitable area, and a table with the corresponding areas.</p>
@@ -476,7 +476,7 @@ CRS matches: TRUE</code></pre>
 </div>
 <section id="oyster-habitat" class="level3">
 <h3 class="anchored" data-anchor-id="oyster-habitat">Oyster habitat</h3>
-<p>Oysters have a suitable SST range of 11-30°C and 0-70 meters in depth. Input these values into the function <code>make_habitat()</code> to find the most suitable areas.</p>
+<p>Oysters have a suitable SST range of 11-30°C and 0-70 meters in depth. Input these values into the function <code>map_habitat()</code> to find the most suitable areas.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Make map of oysters with map_habitat function</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">map_habitat</span>(<span class="dv">11</span>,<span class="dv">30</span>,<span class="sc">-</span><span class="dv">70</span>,<span class="dv">0</span>,<span class="st">"Oysters"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -501,17 +501,17 @@ CRS matches: TRUE</code></pre>
 <tr class="odd">
 <td style="text-align: left;">Oregon</td>
 <td style="text-align: left;">OR</td>
-<td style="text-align: right;">1,349.48</td>
+<td style="text-align: right;">1,028.90</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Northern California</td>
 <td style="text-align: left;">CA-N</td>
-<td style="text-align: right;">452.62</td>
+<td style="text-align: right;">194.13</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Central California</td>
 <td style="text-align: left;">CA-C</td>
-<td style="text-align: right;">3,724.60</td>
+<td style="text-align: right;">3,656.82</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Southern California</td>
@@ -521,7 +521,7 @@ CRS matches: TRUE</code></pre>
 <tr class="odd">
 <td style="text-align: left;">Washington</td>
 <td style="text-align: left;">WA</td>
-<td style="text-align: right;">3,210.71</td>
+<td style="text-align: right;">2,435.93</td>
 </tr>
 </tbody>
 </table>
@@ -530,7 +530,7 @@ CRS matches: TRUE</code></pre>
 </section>
 <section id="squid-habitat" class="level3">
 <h3 class="anchored" data-anchor-id="squid-habitat">Squid habitat</h3>
-<p>Squids have a suitable SST range of 10-14°C and 0-700 meters in depth. Once again, input these values into the function <code>make_habitat()</code> to fnd the most suitable areas.</p>
+<p>Squids have a suitable SST range of 10-14°C and 0-700 meters in depth. Once again, input these values into the function <code>map_habitat()</code> to find the most suitable areas.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Make map of the common squid with map_habitat function</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">map_habitat</span>(<span class="dv">10</span>,<span class="dv">14</span>,<span class="sc">-</span><span class="dv">700</span>,<span class="dv">0</span>,<span class="st">'Squids'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -555,12 +555,12 @@ CRS matches: TRUE</code></pre>
 <tr class="odd">
 <td style="text-align: left;">Oregon</td>
 <td style="text-align: left;">OR</td>
-<td style="text-align: right;">25,342.06</td>
+<td style="text-align: right;">25,278.47</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Northern California</td>
 <td style="text-align: left;">CA-N</td>
-<td style="text-align: right;">12,234.67</td>
+<td style="text-align: right;">12,168.53</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Central California</td>
@@ -570,12 +570,12 @@ CRS matches: TRUE</code></pre>
 <tr class="even">
 <td style="text-align: left;">Southern California</td>
 <td style="text-align: left;">CA-S</td>
-<td style="text-align: right;">4,406.06</td>
+<td style="text-align: right;">4,814.21</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Washington</td>
 <td style="text-align: left;">WA</td>
-<td style="text-align: right;">16,342.11</td>
+<td style="text-align: right;">15,998.92</td>
 </tr>
 </tbody>
 </table>
@@ -584,7 +584,7 @@ CRS matches: TRUE</code></pre>
 </section>
 </section>
 <section id="results-and-discussion" class="level2">
-<h2 class="anchored" data-anchor-id="results-and-discussion">Results and Discussion</h2>
+<h2 class="anchored" data-anchor-id="results-and-discussion">3. Results and Discussion</h2>
 <section id="oyster-habitat-1" class="level3">
 <h3 class="anchored" data-anchor-id="oyster-habitat-1">Oyster habitat</h3>
 <p>Looking at the map, oysters have a small sliver of habitable areas. The top three suitable habitats for oysters are Central California, Washington, and Southern California at 3,724.6, 3,210.71, and 3,062.2 <span class="math inline">\(km^2\)</span> respectively. Oregon has less than half the suitable area at 1,349.46 <span class="math inline">\(km^2\)</span>, and Northern California has the smallest suitable area at 452.62 <span class="math inline">\(km^2\)</span>. The large range in temperature makes oysters resistant to SST variation. The limiting factor for suitable oyster habitats is the shallow depth of 70 meters.</p>
@@ -592,7 +592,7 @@ CRS matches: TRUE</code></pre>
 <section id="squid-habitat-1" class="level3">
 <h3 class="anchored" data-anchor-id="squid-habitat-1">Squid habitat</h3>
 <p>The suitable habitat areas for squids are larger compared to oysters, with Oregon having the largest area at 25,343.06 <span class="math inline">\(km^2\)</span>. Washington, Central California, and Northern California have a considerable amount of area that meets the suitable habitat criteria. The area are 16,342.11, 15,859.29, and 12,234.67 <span class="math inline">\(km^2\)</span> respectively. Southern California is the smallest with 4,406.06 <span class="math inline">\(km^2\)</span> in area for suitable habitats for squids. Although the temperature range is narrower for squids, the larger range in depth is most likely the reason behind the larger suitable area.</p>
-<p>Overall, the analysis shows where aquaculture has the most habitable area by EEZ. There is no one region that is the most suitable for both species. Having a spread of aquaculture is the most ideal for maximizing seafood production. This can be in the form of advising Central California, Washington, and Southern California aquafarms to include oysters, and Oregonian aquafarmers to prioritize squid farming. However, there are limitations to this study. There are other factors that determines most suitable area for aquaculture as listed in Gentry et al., such as nutrients from the environment, dissolved oxygen levels, etc. In future works, suitable habitats could also be determined with dissolved oxygen level data to have a closer representation to the real ocean conditions. This would most likely change the results from above. Despite this limitation, this analysis shows that the US west coast has a large potential for aquaculture. With appropriate planning across organizations, the rising demand for seafood could be satisfied while preserving local ecosystems.</p>
+<p>Overall, the analysis shows where aquaculture has the most habitable area by EEZ. There is no one region that is the most suitable for both species. Having a spread of aquaculture is the most ideal for maximizing seafood production. This can be in the form of advising Central California, Washington, and Southern California aquafarms to include oysters, and Oregonian aquafarmers to prioritize squid farming. However, there are limitations to this study. There are other factors that determines most suitable area for aquaculture as listed in Gentry et al., such as nutrients from the environment, dissolved oxygen levels, etc <span class="citation" data-cites="gentry2017">(<a href="#ref-gentry2017" role="doc-biblioref">Gentry et al. 2017</a>)</span>. In future works, suitable habitats could also be determined with dissolved oxygen level data to have a closer representation to the real ocean conditions. This would most likely change the results from above. Despite this limitation, this analysis shows that the US west coast has a large potential for aquaculture. With appropriate planning across organizations, the rising demand for seafood could be satisfied while preserving local ecosystems.</p>
 </section>
 </section>
 <section id="acknowledgements" class="level2">
