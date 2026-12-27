@@ -1,7 +1,8 @@
 ---
 title: "Prioritizing Potential Suitable Aquaculture Habitats"
 description: "A spatial analysis to identify suitable habitats for oysters and squids"
-date: 2026-12-09
+date: 2026-12-02
+date-modified: 2026-12-09
 categories: [R, MEDS, Geospatial]
 bibliography: references.bib
 citation:
