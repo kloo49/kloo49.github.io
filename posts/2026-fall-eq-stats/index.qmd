@@ -2,7 +2,7 @@
 title: How Deep Does the Rock Shake?
 description: "Using logistic regression to find the probability of strong earthquakes by geology and depth"
 date: 2026-12-26
-date-modified: 2026-12-26
+date-modified: 2026-12-28
 categories: [R, MEDS, Statistics]
 bibliography: references.bib
 citation:
@@ -22,7 +22,7 @@ Earthquakes are among the most destructive natural hazards. According to the UN 
 
 While it is hard to predict earthquakes, researchers have worked on methods to mitigate the effects of these events when they arrive. From early earthquake warning to building infrastructure, progress is consistently being made to limit casualties. Therefore, I aim to explore another method to try and predict earthquake strength.
 
-What are the differences between earthquake events? Depth differs based on fault type. While some earthquakes might have the same geology, it is unclear if seismic waves propagate similarly. This therefore leads to the question:
+What are the differences between earthquake events? Depth differs based on fault type. While some earthquakes might have the same geology, it is unclear if seismic waves propagate similarly. A differing rock types have different properties, varying from porosity, liquidation, stiffness, frictionation, etc [^2]. This therefore leads to the question:
 
 **What are the chances of earthquake strength (magnitude) based on geology and depth?**
 
@@ -49,20 +49,23 @@ flowchart LR
   geology --> magnitude
   tectonic_region --> geology
   location --> geology
+  fault_type --> magnitude
 ```
 
 ## 2. About the data
 
-The first set of data is from the [USGS Earthquake Data](https://earthquake.usgs.gov/earthquakes/map/?extent=23.24135,-127.0459&extent=50.93074,-62.92969)[^2]. The dataset ranges from Jan 1st, 2016 to Oct 31st, 2026. In this analysis, the variables of interest are magnitude, depth, latitude, and longitude of each earthquake. Earthquakes are plotted on a map of contiguous United States using [TIGER/Line shapefiles](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html) of CONUS states.
+The first set of data is from the [USGS Earthquake Data](https://earthquake.usgs.gov/earthquakes/map/?extent=23.24135,-127.0459&extent=50.93074,-62.92969)[^3]. The dataset ranges from Jan 1st, 2016 to Oct 31st, 2026. In this analysis, the variables of interest are magnitude, depth, latitude, and longitude of each earthquake. Earthquakes are plotted on a map of contiguous United States using [TIGER/Line shapefiles](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html) of CONUS states.
 
 ```{r load-data}
 #| output: FALSE
+# Load the data
 eq <- st_read('output/earthquake.shp')
 rock <- st_read('output/multiunitpolys.shp')
 state <- st_read('output/states.shp')
 ```
 
 ```{r map-eq}
+# Plot EQ locations with state shapefile
 tm_shape(state) +
     tm_polygons() +
 tm_shape(eq) +
@@ -73,7 +76,7 @@ tm_title('USGS earthquake dataset (M >= 3.0)\n(2016-01-01 to 2026-10-31)')
 
 The USGS earthquake of magnitude 3.0 and over in the past 10 years are scattered across contiguous United States. There is a high concentration along the western US, which is reasonable due to the San Andreas faults and its microfaults. There are some earthquake events in the ocean; however, they are not part of this study.
 
-The second set of data is from the [USGS National Geologic Map Database](https://ngmdb.usgs.gov/Prodesc/proddesc_119417.htm)[^3]. The geologic map schema includes the rock type of each geological area. Surficial geologic maps are used unless there were bedrock information was availale.
+The second set of data is from the [USGS National Geologic Map Database](https://ngmdb.usgs.gov/Prodesc/proddesc_119417.htm)[^4]. The geologic map schema includes the rock type of each geological area. Surficial geologic maps are used unless there were bedrock information was availale.
 
 ![Spatial Data of geology type across CONUS](/images/eds222/map-rock.png)
 *Fig 3. Spatial data of geology types across contiguous United States.*
@@ -103,7 +106,7 @@ ggplot(eq_geo, aes(x=round(mag,1), y = depth)) +
 As expected, earthquakes with smaller magnitudes are more common. Cross referencing the Richter scale and the Mercalli scale, an earthquake with magnitude 4 is around when shaking becomes noticeable. Therefore, categorize each earthquake event as above or below magnitude 4. This definition is unique to this analysis and will be referred to as a strong earthquake throughout this analysis.
 
 ![Richter scale of damage](/images/eds222/earthquake-magnitude-2.png)
-*Fig 5. Richter Scale and relative property damage[^4]*
+*Fig 5. Richter Scale and relative property damage[^5]*
 
 ```{r over-under-4}
 # Create new column where 1 is mag greater than or equal to 4, 0 if mag less than
@@ -207,9 +210,11 @@ The logistical regression assumes that all events are independent. However, eart
 
 The available geology data is mostly surficial rock, with bedrock data only if available. It is unknown how deep the surface rock extends below the surface. Therefore, it is unknown whether seismic waves propagated through multiple rock types, especially for deeper quakes. Furthermore, the geology data is constrained to land on continential US. Alaska and Hawaii are hotspots for earthquakes, but the geology data does not extend to these states. The geology data also does not include information for the ocean. Without information about the geology of the ocean floor, the study is limited to the continent. It would be interesting to include analysis of underwater earthquakes as well.
 
+## Miscellaneous
 The GitHub repository with more content for this analysis can be found [here](https://github.com/kloo49/earthquake-statistics/).
 
 [^1]: Yaghmaei, N. (Ed.). (2020). *Human cost of disasters: An overview of the last 20 years, 2000-2019*. UN Office for Disaster Risk Reduction.
-[^2]: ANSS Comprehensive Earthquake Catalog (ComCat). U.S. Geological Survey.
-[^3]: Horton, J.D., 2026, Geologic Map Schema (GeMS) version of the State Geologic Map Compilation (SGMC) geodatabase of the conterminous United States: U.S. Geological Survey data release, https://doi.org/10.5066/P1A3DQZK.
-[^4]: LePan, N. (2021, January 25). Visualizing the power and frequency of earthquakes. Visual Capitalist. https://www.visualcapitalist.com/visualizing-the-power-and-frequency-of-earthquakes/ 
+[^2]: Tal, Y., and B. H. Hager (2015), An empirical study of the distribution of earthquakes with respect to rock type and depth, Geophys. Res. Lett., 42, 7406–7413, doi:10.1002/2015GL064934.
+[^3]: ANSS Comprehensive Earthquake Catalog (ComCat). U.S. Geological Survey.
+[^4]: Horton, J.D., 2026, Geologic Map Schema (GeMS) version of the State Geologic Map Compilation (SGMC) geodatabase of the conterminous United States: U.S. Geological Survey data release, https://doi.org/10.5066/P1A3DQZK.
+[^5]: LePan, N. (2021, January 25). Visualizing the power and frequency of earthquakes. Visual Capitalist. https://www.visualcapitalist.com/visualizing-the-power-and-frequency-of-earthquakes/ 

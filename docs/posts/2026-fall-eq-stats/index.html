@@ -206,6 +206,7 @@ window.Quarto = {
   <li><a href="#inference" id="toc-inference" class="nav-link" data-scroll-target="#inference">5. Inference</a></li>
   <li><a href="#convert-log-odds-to-probability" id="toc-convert-log-odds-to-probability" class="nav-link" data-scroll-target="#convert-log-odds-to-probability">6. Convert Log Odds to Probability</a></li>
   <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">7. Discussion</a></li>
+  <li><a href="#miscellaneous" id="toc-miscellaneous" class="nav-link" data-scroll-target="#miscellaneous">Miscellaneous</a></li>
   </ul>
 </nav>
     </div>
@@ -257,7 +258,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 26, 2026</p>
+      <p class="date-modified">December 28, 2026</p>
     </div>
   </div>
     
@@ -273,7 +274,7 @@ window.Quarto = {
 <p>Earthquakes are among the most destructive natural hazards. According to the UN Office for Disaster Risk Reduction, earthquakes are the third most frequently occuring natural hazard at 8% <a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. Earthquakes are a type of seismic activity, or ground-shaking event. It typically occurs along a fault line, where two plates move against each other and eventually release a large amount of energy. That energy is the shaking that is felt above the land, or even in the ocean.</p>
 <p><img src="../../images/eds222/infographic_anatomyofanearthquake-1920x1080.jpeg" class="img-fluid" alt="Anatomy of an earthquake"> <em>Fig 1. Anatomy of an earthquake. Image credit <a href="https://www.calacademy.org/explore-science/anatomy-of-an-earthquake">Cal Academy</a></em></p>
 <p>While it is hard to predict earthquakes, researchers have worked on methods to mitigate the effects of these events when they arrive. From early earthquake warning to building infrastructure, progress is consistently being made to limit casualties. Therefore, I aim to explore another method to try and predict earthquake strength.</p>
-<p>What are the differences between earthquake events? Depth differs based on fault type. While some earthquakes might have the same geology, it is unclear if seismic waves propagate similarly. This therefore leads to the question:</p>
+<p>What are the differences between earthquake events? Depth differs based on fault type. While some earthquakes might have the same geology, it is unclear if seismic waves propagate similarly. A differing rock types have different properties, varying from porosity, liquidation, stiffness, frictionation, etc <a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>. This therefore leads to the question:</p>
 <p><strong>What are the chances of earthquake strength (magnitude) based on geology and depth?</strong></p>
 <p>In this analysis, I looked at earthquakes of minimum magnitude of 3.0 in contiguous United States. My goal is to find the statistical relationship between earthquake strength with depth and geology. These results could potentially aid earthquake mitigation efforts with a given earthquake location and depth on the anticipated damage to buildings, early earthquake warnings, etc.</p>
 </section>
@@ -292,6 +293,7 @@ window.Quarto = {
   geology --&gt; magnitude
   tectonic_region --&gt; geology
   location --&gt; geology
+  fault_type --&gt; magnitude
 </pre>
 </div>
 <p></p></figure><p></p>
@@ -301,23 +303,25 @@ window.Quarto = {
 </section>
 <section id="about-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="about-the-data">2. About the data</h2>
-<p>The first set of data is from the <a href="https://earthquake.usgs.gov/earthquakes/map/?extent=23.24135,-127.0459&amp;extent=50.93074,-62.92969">USGS Earthquake Data</a><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>. The dataset ranges from Jan 1st, 2016 to Oct 31st, 2026. In this analysis, the variables of interest are magnitude, depth, latitude, and longitude of each earthquake. Earthquakes are plotted on a map of contiguous United States using <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">TIGER/Line shapefiles</a> of CONUS states.</p>
+<p>The first set of data is from the <a href="https://earthquake.usgs.gov/earthquakes/map/?extent=23.24135,-127.0459&amp;extent=50.93074,-62.92969">USGS Earthquake Data</a><a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>. The dataset ranges from Jan 1st, 2016 to Oct 31st, 2026. In this analysis, the variables of interest are magnitude, depth, latitude, and longitude of each earthquake. Earthquakes are plotted on a map of contiguous United States using <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">TIGER/Line shapefiles</a> of CONUS states.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>eq <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">'output/earthquake.shp'</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>rock <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">'output/multiunitpolys.shp'</span>)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>state <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">'output/states.shp'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the data</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>eq <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">'output/earthquake.shp'</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>rock <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">'output/multiunitpolys.shp'</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>state <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">'output/states.shp'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_shape</span>(state) <span class="sc">+</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_polygons</span>() <span class="sc">+</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_shape</span>(eq) <span class="sc">+</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_dots</span>() <span class="sc">+</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_title</span>(<span class="st">'USGS earthquake dataset (M &gt;= 3.0)</span><span class="sc">\n</span><span class="st">(2016-01-01 to 2026-10-31)'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot EQ locations with state shapefile</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_shape</span>(state) <span class="sc">+</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_polygons</span>() <span class="sc">+</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_shape</span>(eq) <span class="sc">+</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_dots</span>() <span class="sc">+</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_title</span>(<span class="st">'USGS earthquake dataset (M &gt;= 3.0)</span><span class="sc">\n</span><span class="st">(2016-01-01 to 2026-10-31)'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -329,7 +333,7 @@ window.Quarto = {
 </div>
 <p><em>Fig 2. Spatial spread of available earthquake data.</em></p>
 <p>The USGS earthquake of magnitude 3.0 and over in the past 10 years are scattered across contiguous United States. There is a high concentration along the western US, which is reasonable due to the San Andreas faults and its microfaults. There are some earthquake events in the ocean; however, they are not part of this study.</p>
-<p>The second set of data is from the <a href="https://ngmdb.usgs.gov/Prodesc/proddesc_119417.htm">USGS National Geologic Map Database</a><a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>. The geologic map schema includes the rock type of each geological area. Surficial geologic maps are used unless there were bedrock information was availale.</p>
+<p>The second set of data is from the <a href="https://ngmdb.usgs.gov/Prodesc/proddesc_119417.htm">USGS National Geologic Map Database</a><a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>. The geologic map schema includes the rock type of each geological area. Surficial geologic maps are used unless there were bedrock information was availale.</p>
 <p><img src="../../images/eds222/map-rock.png" class="img-fluid" alt="Spatial Data of geology type across CONUS"> <em>Fig 3. Spatial data of geology types across contiguous United States.</em></p>
 </section>
 <section id="visualize-the-data" class="level2">
@@ -365,7 +369,7 @@ window.Quarto = {
 </div>
 <p><em>Fig 4. Magnitude vs Depth</em></p>
 <p>As expected, earthquakes with smaller magnitudes are more common. Cross referencing the Richter scale and the Mercalli scale, an earthquake with magnitude 4 is around when shaking becomes noticeable. Therefore, categorize each earthquake event as above or below magnitude 4. This definition is unique to this analysis and will be referred to as a strong earthquake throughout this analysis.</p>
-<p><img src="../../images/eds222/earthquake-magnitude-2.png" class="img-fluid" alt="Richter scale of damage"> <em>Fig 5. Richter Scale and relative property damage<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></em></p>
+<p><img src="../../images/eds222/earthquake-magnitude-2.png" class="img-fluid" alt="Richter scale of damage"> <em>Fig 5. Richter Scale and relative property damage<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></em></p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -523,6 +527,9 @@ Number of Fisher Scoring iterations: 10</code></pre>
 <p>There is not enough evidence to support the effect of geology on magnitude. The effect of depth on magnitude is statistically significant. For future works, the potential interaction between depth and geology could be explored.</p>
 <p>The logistical regression assumes that all events are independent. However, earthquakes tend to have aftershocks that sometimes bring hazards to infrastructures. For future works, aftershocks could be filtered out of the data before fitting the logistical model.</p>
 <p>The available geology data is mostly surficial rock, with bedrock data only if available. It is unknown how deep the surface rock extends below the surface. Therefore, it is unknown whether seismic waves propagated through multiple rock types, especially for deeper quakes. Furthermore, the geology data is constrained to land on continential US. Alaska and Hawaii are hotspots for earthquakes, but the geology data does not extend to these states. The geology data also does not include information for the ocean. Without information about the geology of the ocean floor, the study is limited to the continent. It would be interesting to include analysis of underwater earthquakes as well.</p>
+</section>
+<section id="miscellaneous" class="level2">
+<h2 class="anchored" data-anchor-id="miscellaneous">Miscellaneous</h2>
 <p>The GitHub repository with more content for this analysis can be found <a href="https://github.com/kloo49/earthquake-statistics/">here</a>.</p>
 
 
@@ -533,9 +540,10 @@ Number of Fisher Scoring iterations: 10</code></pre>
 
 <ol>
 <li id="fn1"><p>Yaghmaei, N. (Ed.). (2020). <em>Human cost of disasters: An overview of the last 20 years, 2000-2019</em>. UN Office for Disaster Risk Reduction.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>ANSS Comprehensive Earthquake Catalog (ComCat). U.S. Geological Survey.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>Horton, J.D., 2026, Geologic Map Schema (GeMS) version of the State Geologic Map Compilation (SGMC) geodatabase of the conterminous United States: U.S. Geological Survey data release, https://doi.org/10.5066/P1A3DQZK.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p>LePan, N. (2021, January 25). Visualizing the power and frequency of earthquakes. Visual Capitalist. https://www.visualcapitalist.com/visualizing-the-power-and-frequency-of-earthquakes/<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Tal, Y., and B. H. Hager (2015), An empirical study of the distribution of earthquakes with respect to rock type and depth, Geophys. Res. Lett., 42, 7406–7413, doi:10.1002/2015GL064934.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>ANSS Comprehensive Earthquake Catalog (ComCat). U.S. Geological Survey.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Horton, J.D., 2026, Geologic Map Schema (GeMS) version of the State Geologic Map Compilation (SGMC) geodatabase of the conterminous United States: U.S. Geological Survey data release, https://doi.org/10.5066/P1A3DQZK.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>LePan, N. (2021, January 25). Visualizing the power and frequency of earthquakes. Visual Capitalist. https://www.visualcapitalist.com/visualizing-the-power-and-frequency-of-earthquakes/<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{loo2026,
   author = {Loo, Kelly},
