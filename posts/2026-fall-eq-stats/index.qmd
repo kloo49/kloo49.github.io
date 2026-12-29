@@ -2,7 +2,7 @@
 title: How Deep Does the Rock Shake?
 description: "Using logistic regression to find the probability of strong earthquakes by geology and depth"
 date: 2026-12-26
-date-modified: 2026-12-28
+date-modified: 2026-12-29
 categories: [R, MEDS, Statistics]
 bibliography: references.bib
 citation:
@@ -159,13 +159,14 @@ $H_A$: Geology or depth has an effect on the log odds of earthquakes with magnit
 strong_glm <- glm(strong ~ geology + depth, family = binomial(link='logit'), data = eq_geo)
 summary(strong_glm)
 ```
+
 ## 5. Inference
-The log odds of a strong earthquake increase by 0.031 per km depth. With a significance level of 0.05, we reject $H_0$ for **depth**. There is sufficient evidence that depth has an effect on the log odds of M >= 4.0 with a p-value of 7.07e-06.
+The log odds of a strong earthquake increase by 0.031 per km depth, which is $e^{0.031}$=1.03 or 3% higher odds per km. With a significance level of 0.05, we reject $H_0$ for **depth**. There is sufficient evidence that depth has an effect on the log odds of M >= 4.0 with a p-value of 7.07e-06.
 
 For the **geology** categorical predictors, the reference level is `Igneous`. Holding all else constant, the log odds of a strong earthquake in an igneous geology type is -2.54. In reference to the igneous environment, melange geology type has an increased log odds of 0.38. Still holding igneous environment at the reference level, metamorphic, sedimentary, tectonite, and unconsolidated geology types have a decrease in log odds of 0.26, 0.28, 9.1, and 0.12 respectively. With a significance level of 0.05, we reject $H_0$ for sedimentary geology types.
 
 ## 6. Convert Log Odds to Probability
-Create a prediction grid with the predictor variable.
+Create a prediction grid with the predictor variable. The mean depth is chosen for every geology type.
 
 ```{r}
 depth_geo <- eq_geo |> 
