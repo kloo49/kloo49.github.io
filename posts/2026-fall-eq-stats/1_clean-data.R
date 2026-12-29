@@ -4,6 +4,8 @@ library(tidyverse)
 library(tmap)        # map making
 library(raster)
 library(stars)
+library(paletteer)
+library(colorBlindness)
 
 # USGS Earthquake data
 earthquake <- read_csv("https://earthquake.usgs.gov/fdsnws/event/1/query.csv?starttime=2016-01-01%2000:00:00&endtime=2026-10-31%2000:00:00&maxlatitude=50&minlatitude=24.6&maxlongitude=-65&minlongitude=-125&minmagnitude=3&orderby=time") |> 
@@ -28,6 +30,9 @@ multiunitpolys <- st_read('posts/2026-fall-eq-stats/data/GeMS_shapefiles/MapUnit
 maprock <- tm_shape(multiunitpolys) +
     tm_polygons(fill = 'geology',
                 fill.legend = tm_legend("Rock type"),
+                fill.scale = tm_scale_categorical(
+                  values = unname(colorBlindness::paletteMartin)
+                ),
                 lwd = 0) +
 tm_title('Surface rock type across CONUS')
 
