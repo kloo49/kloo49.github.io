@@ -4,7 +4,6 @@ library(tidyverse)
 library(tmap)        # map making
 library(raster)
 library(stars)
-library(paletteer)
 library(colorBlindness)
 
 # USGS Earthquake data

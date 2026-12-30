@@ -2,7 +2,7 @@
 title: How Deep Does the Rock Shake?
 description: "Using logistic regression to find the probability of strong earthquakes by geology and depth"
 date: 2026-12-26
-date-modified: 2026-12-29
+date-modified: 2026-12-30
 categories: [R, MEDS, Statistics]
 bibliography: references.bib
 citation:
@@ -15,7 +15,7 @@ draft: false
 ---
 
 ## Background
-Earthquakes are among the most destructive natural hazards. According to the UN Office for Disaster Risk Reduction, earthquakes are the third most frequently occuring natural hazard at 8% [^1]. Earthquakes are a type of seismic activity, or ground-shaking event. It typically occurs along a fault line, where two plates move against each other and eventually release a large amount of energy. That energy is the shaking that is felt above the land, or even in the ocean.
+Earthquakes are among the most destructive natural hazards. According to the UN Office for Disaster Risk Reduction, earthquakes are the third most frequently occurring natural hazard at 8% [^1]. Earthquakes are a type of seismic activity, or ground-shaking event. It typically occurs along a fault line, where two plates move against each other and eventually release a large amount of energy. That energy is the shaking that is felt above the land, or even in the ocean.
 
 ![Anatomy of an earthquake](/images/eds222/infographic_anatomyofanearthquake-1920x1080.jpeg)
 *Fig 1. Anatomy of an earthquake. Image credit [Cal Academy](https://www.calacademy.org/explore-science/anatomy-of-an-earthquake)*
@@ -35,6 +35,7 @@ In this analysis, I looked at earthquakes of minimum magnitude of 3.0 in contigu
 library(sf)          # vector handling
 library(tidyverse)
 library(tmap)        # map making
+library(kableExtra)  # table making
 ```
 
 ## 1. Directed Acyclic Graph
@@ -76,7 +77,7 @@ tm_title('USGS earthquake dataset (M >= 3.0)\n(2016-01-01 to 2026-10-31)')
 
 The USGS earthquake of magnitude 3.0 and over in the past 10 years are scattered across contiguous United States. There is a high concentration along the western US, which is reasonable due to the San Andreas faults and its microfaults. There are some earthquake events in the ocean; however, they are not part of this study.
 
-The second set of data is from the [USGS National Geologic Map Database](https://ngmdb.usgs.gov/Prodesc/proddesc_119417.htm)[^4]. The geologic map schema includes the rock type of each geological area. Surficial geologic maps are used unless there were bedrock information was availale.
+The second set of data is from the [USGS National Geologic Map Database](https://ngmdb.usgs.gov/Prodesc/proddesc_119417.htm)[^4]. The geologic map schema includes the rock type of each geological area. Surficial geologic maps are used unless there were bedrock information was available.
 
 ![Spatial Data of geology type across CONUS](/images/eds222/map-rock.png)
 *Fig 3. Spatial data of geology types across contiguous United States.*
@@ -101,7 +102,7 @@ ggplot(eq_geo, aes(x=round(mag,1), y = depth)) +
     labs(x = 'Magnitude', y = 'Depth (km)',
          title = 'Earthquake Magnitude vs Depth')
 ```
-*Fig 4. Magnitude vs Depth*
+*Fig 4. Magnitude vs Depth with 0.01 horizontal jitter*
 
 As expected, earthquakes with smaller magnitudes are more common. Cross referencing the Richter scale and the Mercalli scale, an earthquake with magnitude 4 is around when shaking becomes noticeable. Therefore, categorize each earthquake event as above or below magnitude 4. This definition is unique to this analysis and will be referred to as a strong earthquake throughout this analysis.
 
@@ -125,15 +126,11 @@ ggplot(eq_geo, aes(x = geology, y = strong)) +
     shape = 21,
     alpha = 0.5
   ) +
-geom_line(aes(x = geology, y = eq_strong, group = 1),
-    data = strong_eq_geo,
-    linewidth = 2,
-    color = 'cornflowerblue') +
 labs(title = 'Bernoulli distribution of earthquake by geology',
      x = 'Geology Type',
      y = 'Proportion')
 ```
-*Fig 6. Bernoulli Distribution of earthquake data*
+*Fig 6. Bernoulli Distribution of earthquake data with 0.1 vertical and 0.2 horizontal jitter*
 
 Across all geology types, the proportion of an earthquake with magnitude of 4 or more remains about the same.
 
@@ -182,7 +179,10 @@ geo_grid$p_strong <- predict(
     newdata = geo_grid,
     type = "response"
 )
-geo_grid
+kable(geo_grid, format='html',
+      caption = 'Prediction Grid',
+      digits = 3,
+      col.names = c('Geology Type', 'Depth (km)', 'Probability of Strong EQ'))
 ```
 
 Overlay the predicted strong earthquake probability on top of the Bernoulli distribution of earthquake data.
@@ -209,7 +209,7 @@ There is not enough evidence to support the effect of geology on magnitude. The 
 
 The logistical regression assumes that all events are independent. However, earthquakes tend to have aftershocks that sometimes bring hazards to infrastructures. For future works, aftershocks could be filtered out of the data before fitting the logistical model.
 
-The available geology data is mostly surficial rock, with bedrock data only if available. It is unknown how deep the surface rock extends below the surface. Therefore, it is unknown whether seismic waves propagated through multiple rock types, especially for deeper quakes. Furthermore, the geology data is constrained to land on continential US. Alaska and Hawaii are hotspots for earthquakes, but the geology data does not extend to these states. The geology data also does not include information for the ocean. Without information about the geology of the ocean floor, the study is limited to the continent. It would be interesting to include analysis of underwater earthquakes as well.
+The available geology data is mostly surficial rock, with bedrock data only if available. It is unknown how deep the surface rock extends below the surface. Therefore, it is unknown whether seismic waves propagated through multiple rock types, especially for deeper quakes. Furthermore, the geology data is constrained to land on continental US. Alaska and Hawaii are hotspots for earthquakes, but the geology data does not extend to these states. The geology data also does not include information for the ocean. Without information about the geology of the ocean floor, the study is limited to the continent. It would be interesting to include analysis of underwater earthquakes as well.
 
 ## Miscellaneous
 The GitHub repository with more content for this analysis can be found [here](https://github.com/kloo49/earthquake-statistics/).
